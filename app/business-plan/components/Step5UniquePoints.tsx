@@ -63,10 +63,17 @@ export default function Step5UniquePoints({
         ))}
 
         {/* Suggestions */}
-        {isLoading && aiSuggestions.length === 0 ? (
-          <div className="w-full flex justify-center py-4">
-            <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
-          </div>
+        {isLoading ? (
+          <>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div
+                key={`sug-skeleton-${i}`}
+                className="h-9 w-28 bg-white/5 border border-white/10 rounded-md animate-pulse relative overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full animate-shimmer" />
+              </div>
+            ))}
+          </>
         ) : (
           aiSuggestions
             .filter((s) => !uniquePoints.includes(s))

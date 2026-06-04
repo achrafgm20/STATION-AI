@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
+
 type Step10MiseEnLigneProps = {
   terminalLines: string[];
   terminalComplete: boolean;
@@ -13,9 +16,24 @@ export default function Step10MiseEnLigne({
   deployedUrl,
   reportUrl,
 }: Step10MiseEnLigneProps) {
-  const qrCodeUrl = deployedUrl
-    ? `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(deployedUrl)}`
-    : '';
+  const [deployedQr, setDeployedQr] = useState('');
+  const [reportQr, setReportQr] = useState('');
+
+  useEffect(() => {
+    if (deployedUrl) {
+      QRCode.toDataURL(deployedUrl, { margin: 1, width: 256, errorCorrectionLevel: 'L' })
+        .then(setDeployedQr)
+        .catch((err) => console.error('Failed to generate deployed URL QR Code:', err));
+    }
+  }, [deployedUrl]);
+
+  useEffect(() => {
+    if (reportUrl) {
+      QRCode.toDataURL(reportUrl, { margin: 1, width: 256, errorCorrectionLevel: 'L' })
+        .then(setReportQr)
+        .catch((err) => console.error('Failed to generate report URL QR Code:', err));
+    }
+  }, [reportUrl]);
 
   return (
     <div className="w-full max-w-3xl mx-auto text-center space-y-8">
@@ -69,8 +87,12 @@ export default function Step10MiseEnLigne({
               <div className="bg-white/5 p-5 rounded-3xl border border-white/10 shadow-xl flex flex-col items-center w-64 mx-auto sm:mx-0">
                 <span className="text-xs font-bold text-white/60 mb-2 uppercase tracking-wide">🔗 Site Web</span>
                 <div className="bg-white p-2 rounded-2xl mb-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(deployedUrl)}`} alt="QR Code Site" className="w-36 h-36" />
+                  {deployedQr ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={deployedQr} alt="QR Code Site" className="w-36 h-36" />
+                  ) : (
+                    <div className="w-36 h-36 bg-gray-200 animate-pulse rounded-xl" />
+                  )}
                 </div>
                 <span className="text-[9px] text-white/40 mt-2 font-mono tracking-tight max-w-[220px] truncate text-center">
                   {deployedUrl}
@@ -89,8 +111,12 @@ export default function Step10MiseEnLigne({
               <div className="bg-white/5 p-5 rounded-3xl border border-white/10 shadow-xl flex flex-col items-center w-64 mx-auto sm:mx-0">
                 <span className="text-xs font-bold text-white/60 mb-2 uppercase tracking-wide">📄 PDF Mobile</span>
                 <div className="bg-white p-2 rounded-2xl mb-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(reportUrl)}`} alt="QR Code PDF" className="w-36 h-36" />
+                  {reportQr ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img src={reportQr} alt="QR Code PDF" className="w-36 h-36" />
+                  ) : (
+                    <div className="w-36 h-36 bg-gray-200 animate-pulse rounded-xl" />
+                  )}
                 </div>
                 <span className="text-[9px] text-white/40 mt-2 font-mono tracking-tight max-w-[220px] truncate text-center">
                   {reportUrl}

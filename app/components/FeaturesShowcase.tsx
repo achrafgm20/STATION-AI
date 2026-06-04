@@ -139,7 +139,7 @@ export default function FeaturesShowcase() {
   };
 
   return (
-    <section className="relative bg-black border-t border-white/5 py-16 lg:py-24">
+    <section id="Fonctionnalités" className="relative bg-black border-t border-white/5 py-16 lg:py-24">
       <div className="max-w-6xl mx-auto px-4 flex flex-col gap-24 lg:gap-32">
         {/* Section Header */}
         <motion.div 

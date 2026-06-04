@@ -36,9 +36,45 @@ export default function Step3Clarification({
       </p>
 
       {isLoading || !clarification ? (
-        <div className="flex flex-col items-center justify-center py-12">
-          <Loader2 className="w-8 h-8 animate-spin text-primary-orange mb-4" />
-          <p className="text-text-secondary">Clarification du pitch par l'IA...</p>
+        <div className="space-y-6">
+          <div className="flex flex-col items-center justify-center mb-6">
+            <Loader2 className="w-6 h-6 animate-spin text-primary-orange mb-2" />
+            <p className="text-xs text-text-secondary animate-pulse uppercase tracking-wider font-semibold">
+              Clarification du pitch par l'IA en cours...
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8 text-left">
+            {keys.map((key) => (
+              <div
+                key={key}
+                className="bg-white/5 border border-white/10 rounded-3xl p-5 relative min-h-[140px] flex flex-col justify-between overflow-hidden"
+              >
+                {/* Shimmering background effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full animate-shimmer" />
+                
+                <div className="space-y-4 relative z-10">
+                  <div className="flex items-center justify-between">
+                    {/* Pulsing Tag */}
+                    <div className="h-3.5 w-24 bg-primary-orange/20 rounded-md animate-pulse" />
+                    <div className="h-4 w-4 bg-white/5 rounded-md" />
+                  </div>
+                  
+                  {/* Text lines skeletons */}
+                  <div className="space-y-2">
+                    <div className="h-3 w-5/6 bg-white/10 rounded-md animate-pulse" />
+                    <div className="h-3 w-full bg-white/10 rounded-md animate-pulse [animation-delay:0.15s]" />
+                    <div className="h-3 w-4/6 bg-white/10 rounded-md animate-pulse [animation-delay:0.3s]" />
+                  </div>
+                </div>
+                
+                <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 relative z-10">
+                  <div className="h-2 w-16 bg-white/5 rounded-md animate-pulse" />
+                  <div className="h-2 w-2 bg-primary-orange/40 rounded-full animate-ping" />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-8 text-left">

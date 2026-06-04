@@ -33,7 +33,81 @@ export default function Step9LiveCoding({
         Regardez l'IA générer le code source de votre site vitrine et le compiler sous vos yeux.
       </p>
 
-      {!landingPageCode ? (
+      {isLoading && !landingPageCode ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-8 text-left animate-pulse">
+          {/* Code Editor Panel Skeleton */}
+          <div className="flex flex-col bg-zinc-950 border border-white/10 rounded-2xl overflow-hidden h-[450px] relative">
+            {/* Shimmer */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent -translate-x-full animate-shimmer" />
+            {/* VS Code title bar */}
+            <div className="bg-zinc-900 px-4 py-3 flex items-center justify-between border-b border-white/5 relative z-10">
+              <div className="flex items-center gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-white/10" />
+                <div className="w-3 h-3 rounded-full bg-white/10" />
+                <div className="w-3 h-3 rounded-full bg-white/10" />
+              </div>
+              <div className="h-3 w-16 bg-white/10 rounded-md" />
+              <div className="w-12" />
+            </div>
+            {/* Code Editor Area */}
+            <div className="flex-grow flex overflow-hidden relative z-10">
+              {/* Line numbers */}
+              <div className="bg-zinc-950 border-r border-white/5 py-4 px-3 text-right text-xs font-mono text-white/5 select-none hidden sm:block">
+                {Array.from({ length: 15 }).map((_, i) => (
+                  <div key={i}>{i + 1}</div>
+                ))}
+              </div>
+              {/* Preformatted text skeleton */}
+              <div className="flex-1 p-6 space-y-3.5">
+                <div className="h-3 w-1/3 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-2/3 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-1/2 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-3/4 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-5/6 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-1/3 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-1/2 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-4/6 bg-amber-500/10 rounded-md" />
+                <div className="h-3 w-2/3 bg-amber-500/10 rounded-md" />
+              </div>
+            </div>
+          </div>
+
+          {/* Live Preview Panel Skeleton */}
+          <div className="flex flex-col bg-zinc-950 border border-white/10 rounded-2xl overflow-hidden h-[450px] relative">
+            {/* Shimmer */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent -translate-x-full animate-shimmer" />
+            {/* Browser Mockup Header */}
+            <div className="bg-zinc-900/80 px-4 py-2.5 flex items-center gap-3 border-b border-white/5 relative z-10">
+              <div className="flex items-center gap-1">
+                <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+                <div className="w-2.5 h-2.5 rounded-full bg-white/10" />
+              </div>
+              {/* URL Bar */}
+              <div className="flex-1 bg-zinc-950 border border-white/5 rounded-lg px-3 py-1 flex items-center">
+                <div className="h-2.5 w-40 bg-white/10 rounded-md" />
+              </div>
+            </div>
+            {/* Live Render Area Skeleton */}
+            <div className="flex-grow p-6 flex flex-col justify-between relative z-10">
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <div className="h-4 w-16 bg-white/10 rounded-md" />
+                  <div className="h-7 w-20 bg-white/10 rounded-md" />
+                </div>
+                <div className="h-6 w-3/4 bg-white/10 rounded-md mt-6" />
+                <div className="h-3 w-5/6 bg-white/15 rounded-md" />
+                <div className="h-3 w-1/2 bg-white/15 rounded-md" />
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="h-16 bg-white/5 rounded-xl" />
+                <div className="h-16 bg-white/5 rounded-xl" />
+                <div className="h-16 bg-white/5 rounded-xl" />
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : !landingPageCode ? (
         <div className="flex flex-col items-center justify-center py-16 bg-white/5 border border-white/5 rounded-3xl p-8 max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center text-white/80 mb-6 animate-pulse">
             <Sparkles className="w-8 h-8" />

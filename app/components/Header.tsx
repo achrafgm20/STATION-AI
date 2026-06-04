@@ -30,8 +30,9 @@ export default function Header() {
         <nav className="hidden md:flex items-center gap-8 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           {[
             { name: 'Accueil', href: '#accueil' },
-            { name: 'Le Parcours', href: '#le-parcours' },
-            { name: 'Contact', href: '#contact' }
+            { name: 'Fonctionnalités', href: '#Fonctionnalités' },
+            { name: 'Le Parcours', href: '#le-parcours' }
+            
           ].map((item, idx) => (
             <motion.div
               key={item.name}

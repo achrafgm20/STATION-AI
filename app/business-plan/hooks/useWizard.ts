@@ -340,37 +340,76 @@ export default function useWizard() {
           const res = await deployLandingPage(data.name, data.landingPageCode || '');
           if (res.success && res.url) {
             
-            // Generate mobile report URL dynamically using a base64 encoded payload for stateless reliability on Vercel
-            let generatedReportUrl = '';
+            // 1. Prepare clean data for base64 encoding (excluding cache fields and landingPageCode)
+            const cleanReportData = {
+              name: data.name,
+              idea: data.idea,
+              location: data.location,
+              clarification: data.clarification,
+              strategy: data.strategy,
+              uniquePoints: data.uniquePoints,
+              userProfile: data.userProfile,
+              deployedUrl: res.url,
+            };
+
+            // 2. Perform synchronous POST to save report and get UUID
+            let reportId = '';
             try {
-              const cleanData = { ...data, landingPageCode: undefined };
-              const str = JSON.stringify(cleanData);
+              const reportRes = await fetch('/api/report', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...cleanReportData, landingPageCode: data.landingPageCode }),
+              });
+              if (reportRes.ok) {
+                const reportJson = await reportRes.json();
+                reportId = reportJson.id;
+              }
+            } catch (apiError) {
+              console.error('Failed to save report to server backup:', apiError);
+            }
+
+            // 3. Generate base64 URL
+            let generatedReportUrl = '';
+            let isBase64Valid = false;
+            let deployHost = typeof window !== 'undefined' ? window.location.host : 'localhost:3000';
+            try {
+              const urlObj = new URL(res.url);
+              deployHost = urlObj.host;
+            } catch(e) {
+              console.error('URL parse failed', e);
+            }
+            const protocol = deployHost.startsWith('localhost') || deployHost.startsWith('127.0.0.1') ? 'http' : 'https';
+
+            try {
+              const str = JSON.stringify(cleanReportData);
               const bytes = new TextEncoder().encode(str);
               const binString = String.fromCodePoint(...bytes);
               const base64 = btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
               
-              let deployHost = typeof window !== 'undefined' ? window.location.host : 'localhost:3000';
-              try {
-                const urlObj = new URL(res.url);
-                deployHost = urlObj.host;
-              } catch(e) {
-                console.error('URL parse failed', e);
+              // If the base64 string is within a safe QR code limit (e.g. 2200 characters), use it!
+              if (base64.length <= 2200) {
+                generatedReportUrl = `${protocol}://${deployHost}/report/${base64}`;
+                isBase64Valid = true;
               }
-              const protocol = deployHost.startsWith('localhost') || deployHost.startsWith('127.0.0.1') ? 'http' : 'https';
-              generatedReportUrl = `${protocol}://${deployHost}/report/${base64}`;
             } catch (b64Error) {
               console.error('Failed to encode base64 report URL:', b64Error);
             }
 
-            // Trigger background POST to save report on server (/tmp or public) as a backup
-            try {
-              fetch('/api/report', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data),
-              }).catch((e) => console.error('Background report save failed:', e));
-            } catch (err) {
-              console.error('Failed to run fetch for mobile report backup:', err);
+            // 4. Fall back to UUID if base64 is too long or failed
+            if (!isBase64Valid && reportId) {
+              generatedReportUrl = `${protocol}://${deployHost}/report/${reportId}`;
+            } else if (!generatedReportUrl && reportId) {
+              generatedReportUrl = `${protocol}://${deployHost}/report/${reportId}`;
+            } else if (!generatedReportUrl) {
+              try {
+                const str = JSON.stringify(cleanReportData);
+                const bytes = new TextEncoder().encode(str);
+                const binString = String.fromCodePoint(...bytes);
+                const base64 = btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+                generatedReportUrl = `${protocol}://${deployHost}/report/${base64}`;
+              } catch (e) {
+                generatedReportUrl = res.url;
+              }
             }
 
             setData((prev) => ({

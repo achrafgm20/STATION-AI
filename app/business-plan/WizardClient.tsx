@@ -174,9 +174,40 @@ export default function WizardClient() {
 
   return (
     <>
-      <div className="print:hidden min-h-screen flex flex-col">
+      <div className="print:hidden min-h-screen flex flex-col relative overflow-hidden bg-black">
+        {/* Background Decorative Videos */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 select-none">
+          {/* Top-Left Video Shape */}
+          <div className="absolute -top-32 -left-32 w-[350px] h-[350px] md:w-[600px] md:h-[600px] rounded-full overflow-hidden blur-[8px] opacity-25 border border-white/5 animate-float-slow">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover scale-105"
+            >
+              <source src="/make_a_new_form_like_this.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-black/15" />
+          </div>
+
+          {/* Bottom-Right Video Shape */}
+          <div className="absolute -bottom-32 -right-32 w-[350px] h-[350px] md:w-[600px] md:h-[600px] rounded-full overflow-hidden blur-[8px] opacity-25 border border-white/5 animate-float-medium">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover scale-105"
+            >
+              <source src="/make_a_new_form_like_this.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-black/15" />
+          </div>
+        </div>
+
         {/* Header */}
-        <header className="flex items-center justify-between py-4 px-6 sm:px-8 w-full border-b border-gray-100/0 mb-8 sm:mb-12">
+        <header className="flex items-center justify-between py-4 px-6 sm:px-8 w-full border-b border-gray-100/0 mb-8 sm:mb-12 relative z-10">
           <div className="w-20">
             {step > 1 && (
               <button
@@ -200,7 +231,7 @@ export default function WizardClient() {
  
         {/* Content area */}
         <div
-          className={`flex-1 flex flex-col mx-auto w-full px-4 transition-all duration-500 ${
+          className={`flex-1 flex flex-col mx-auto w-full px-4 transition-all duration-500 relative z-10 ${
             step === 3 || step === 7
               ? 'max-w-[85rem]'
               : step === 2

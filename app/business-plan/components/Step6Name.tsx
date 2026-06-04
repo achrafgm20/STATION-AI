@@ -44,10 +44,17 @@ export default function Step6Name({
       </div>
 
       <div className="flex flex-wrap gap-3 justify-center">
-        {isLoading && aiSuggestions.length === 0 ? (
-          <div className="w-full flex justify-center py-4">
-            <Loader2 className="w-6 h-6 animate-spin text-white/20" />
-          </div>
+        {isLoading ? (
+          <>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <div
+                key={`name-skeleton-${i}`}
+                className="h-9 w-24 bg-white/5 border border-white/10 rounded-md animate-pulse relative overflow-hidden"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent -translate-x-full animate-shimmer" />
+              </div>
+            ))}
+          </>
         ) : (
           aiSuggestions.map((suggestion, i) => (
             <button

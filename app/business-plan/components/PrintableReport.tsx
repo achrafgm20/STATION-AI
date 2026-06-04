@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import { WizardData } from '../types';
 
 type PrintableReportProps = {
@@ -8,10 +9,19 @@ type PrintableReportProps = {
 
 export default function PrintableReport({ data, previewMode = false }: PrintableReportProps) {
   const [currentDate, setCurrentDate] = useState('');
+  const [deployedQr, setDeployedQr] = useState('');
 
   useEffect(() => {
     setCurrentDate(new Date().toLocaleDateString('fr-FR'));
   }, []);
+
+  useEffect(() => {
+    if (data.deployedUrl) {
+      QRCode.toDataURL(data.deployedUrl, { margin: 1, width: 128 })
+        .then(setDeployedQr)
+        .catch((err) => console.error('Failed to generate printable deployed URL QR Code:', err));
+    }
+  }, [data.deployedUrl]);
 
   return (
     <div className={`${previewMode ? 'block' : 'hidden print:block'} bg-white text-black p-4 md:p-8 font-sans min-h-screen`}>
@@ -310,12 +320,16 @@ export default function PrintableReport({ data, previewMode = false }: Printable
                 </p>
                 <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
                   <div className="bg-white p-2 rounded-xl border border-gray-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(data.deployedUrl)}`} 
-                      alt="QR Code" 
-                      className="w-16 h-16" 
-                    />
+                    {deployedQr ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img 
+                        src={deployedQr} 
+                        alt="QR Code" 
+                        className="w-16 h-16" 
+                      />
+                    ) : (
+                      <div className="w-16 h-16 bg-gray-200 animate-pulse rounded-md" />
+                    )}
                   </div>
                   <div>
                     <span className="font-semibold text-gray-500 text-xs">Adresse publique du site :</span>
