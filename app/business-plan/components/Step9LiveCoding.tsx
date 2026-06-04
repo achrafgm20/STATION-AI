@@ -47,7 +47,7 @@ export default function Step9LiveCoding({
           <button
             type="button"
             onClick={onGenerateProduct}
-            className="bg-white text-black hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-full transition cursor-pointer shadow-md flex items-center gap-2"
+            className="bg-white text-black hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-md transition cursor-pointer shadow-md flex items-center gap-2"
           >
             {isLoading && <Loader2 className="w-5 h-5 animate-spin" />}
             Générer le produit

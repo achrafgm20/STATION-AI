@@ -79,7 +79,7 @@ export default function Step10MiseEnLigne({
                   href={deployedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 w-full bg-white text-black hover:bg-white/90 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 text-center font-sans"
+                  className="mt-3 w-full bg-white text-black hover:bg-white/90 py-2.5 rounded-md text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 text-center font-sans"
                 >
                   🔗 Visiter
                 </a>
@@ -98,7 +98,7 @@ export default function Step10MiseEnLigne({
                 <button
                   type="button"
                   onClick={() => window.open(reportUrl, '_blank')}
-                  className="mt-3 w-full bg-primary-orange text-white hover:bg-primary-orange/90 py-2.5 rounded-full text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 text-center font-sans shadow-[0_4px_12px_rgba(255,121,0,0.2)]"
+                  className="mt-3 w-full bg-primary-orange text-white hover:bg-primary-orange/90 py-2.5 rounded-md text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-1.5 text-center font-sans shadow-[0_4px_12px_rgba(255,121,0,0.2)]"
                 >
                   📱 Ouvrir sur Mobile
                 </button>
@@ -111,7 +111,7 @@ export default function Step10MiseEnLigne({
             <button
               type="button"
               onClick={() => window.print()}
-              className="w-full bg-white text-black hover:bg-white/90 py-3.5 px-6 rounded-full text-sm font-semibold shadow-md transition cursor-pointer flex items-center justify-center gap-2"
+              className="w-full bg-white text-black hover:bg-white/90 py-3.5 px-6 rounded-md text-sm font-semibold shadow-md transition cursor-pointer flex items-center justify-center gap-2"
             >
               📄 Rapport PDF
             </button>

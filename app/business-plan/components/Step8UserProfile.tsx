@@ -86,7 +86,7 @@ export default function Step8UserProfile({
                   key={status}
                   type="button"
                   onClick={() => onUpdateProfile({ status })}
-                  className={`px-4 py-2 rounded-full border text-xs font-medium transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-md border text-xs font-medium transition-all cursor-pointer ${
                     isSelected
                       ? 'border-primary-orange bg-primary-orange/5 text-primary-orange font-semibold shadow-[0_0_8px_rgba(255,121,0,0.1)]'
                       : 'border-white/10 text-text-secondary hover:border-white/20 bg-white/5 hover:bg-white/10'
@@ -109,7 +109,7 @@ export default function Step8UserProfile({
                   key={ref}
                   type="button"
                   onClick={() => onUpdateProfile({ referral: ref })}
-                  className={`px-4 py-2 rounded-full border text-xs font-medium transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-md border text-xs font-medium transition-all cursor-pointer ${
                     isSelected
                       ? 'border-primary-orange bg-primary-orange/5 text-primary-orange font-semibold shadow-[0_0_8px_rgba(255,121,0,0.1)]'
                       : 'border-white/10 text-text-secondary hover:border-white/20 bg-white/5 hover:bg-white/10'
@@ -132,7 +132,7 @@ export default function Step8UserProfile({
                   key={exp}
                   type="button"
                   onClick={() => toggleExpectation(exp)}
-                  className={`px-4 py-2 rounded-full border text-xs font-medium transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-md border text-xs font-medium transition-all cursor-pointer ${
                     isSelected
                       ? 'border-primary-orange bg-primary-orange/5 text-primary-orange font-semibold shadow-[0_0_8px_rgba(255,121,0,0.1)]'
                       : 'border-white/10 text-text-secondary hover:border-white/20 bg-white/5 hover:bg-white/10'

@@ -48,7 +48,7 @@ export default function Step2Location({
           type="button"
           onClick={onIncrementCities}
           disabled={visibleCitiesCount >= MOROCCO_CITIES.length}
-          className={`text-sm flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
+          className={`text-sm flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
             visibleCitiesCount >= MOROCCO_CITIES.length
               ? 'text-white/20 opacity-50 cursor-not-allowed'
               : 'text-text-secondary hover:bg-white/10'
@@ -64,7 +64,7 @@ export default function Step2Location({
             key={`city-${i}`}
             type="button"
             onClick={() => onChangeLocation(city)}
-            className={`px-4 py-2 rounded-full border text-sm transition-all cursor-pointer ${
+            className={`px-4 py-2 rounded-md border text-sm transition-all cursor-pointer ${
               location === city
                 ? 'border-primary-orange bg-primary-orange/5 text-primary-orange font-medium shadow-[0_0_12px_rgba(255,121,0,0.1)]'
                 : 'border-white/10 text-text-secondary hover:border-white/20 hover:bg-white/5'
