@@ -1,0 +1,294 @@
+'use client';
+
+import { ChevronLeft, Loader2, BotMessageSquare } from 'lucide-react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
+
+
+import useWizard from './hooks/useWizard';
+import Step2Location from './components/Step2Location';
+import Step3Clarification from './components/Step3Clarification';
+import Step4Strategy from './components/Step4Strategy';
+import Step5UniquePoints from './components/Step5UniquePoints';
+import Step6Name from './components/Step6Name';
+import Step8UserProfile from './components/Step8UserProfile';
+import Step9LiveCoding from './components/Step9LiveCoding';
+import Step10MiseEnLigne from './components/Step10MiseEnLigne';
+import PrintableReport from './components/PrintableReport';
+
+export default function WizardClient() {
+  const {
+    step,
+    visibleCitiesCount,
+    data,
+    isLoading,
+    aiSuggestions,
+    recording,
+    editingBlock,
+    visibleBmcBoxes,
+    visibleCodeLength,
+    isTypingCode,
+    codeEndRef,
+    terminalLines,
+    terminalComplete,
+    showCompletionPopup,
+    setShowCompletionPopup,
+
+    handleNext,
+    handleBack,
+    handleGenerateProduct,
+    handleFetchUniquePointsSuggestions,
+    handleFetchBusinessNamesSuggestions,
+    incrementCitiesCount,
+    updateLocation,
+    updateName,
+    addUniquePoint,
+    removeUniquePoint,
+    updateClarification,
+    updateUserProfile,
+    setEditingBlock,
+  } = useWizard();
+
+  const handleFinishAndHome = () => {
+    sessionStorage.removeItem('wizard_data');
+    sessionStorage.removeItem('wizard_step');
+    setShowCompletionPopup(false);
+    window.location.href = '/';
+  };
+
+  const isNextDisabled =
+    isLoading ||
+    (step === 1 && !data.location.trim()) ||
+    (step === 5 && !data.name.trim()) ||
+    (step === 6 &&
+      (!data.userProfile?.fullName?.trim() ||
+        !data.userProfile?.email?.trim() ||
+        !data.userProfile?.whatsapp?.trim() ||
+        !data.userProfile?.status ||
+        !data.userProfile?.referral)) ||
+    (step === 7 && !data.landingPageCode);
+
+  const renderStepIndicator = () => {
+    return (
+      <div className="flex justify-center gap-2 mb-8">
+        {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+          <div
+            key={s}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              s === step
+                ? 'w-6 bg-primary-orange'
+                : s < step
+                ? 'w-2 bg-primary-orange/40'
+                : 'w-2 bg-white/10'
+            }`}
+          />
+        ))}
+      </div>
+    );
+  };
+
+  const renderActiveStep = () => {
+    switch (step) {
+      case 1:
+        return (
+          <Step2Location
+            location={data.location}
+            onChangeLocation={updateLocation}
+            onNext={handleNext}
+            visibleCitiesCount={visibleCitiesCount}
+            onIncrementCities={incrementCitiesCount}
+          />
+        );
+      case 2:
+        return (
+          <Step3Clarification
+            isLoading={isLoading}
+            clarification={data.clarification}
+            editingBlock={editingBlock}
+            onSetEditingBlock={setEditingBlock}
+            onUpdateClarification={updateClarification}
+          />
+        );
+      case 3:
+        return (
+          <Step4Strategy
+            isLoading={isLoading}
+            strategy={data.strategy}
+            visibleBmcBoxes={visibleBmcBoxes}
+            location={data.location}
+          />
+        );
+      case 4:
+        return (
+          <Step5UniquePoints
+            uniquePoints={data.uniquePoints}
+            onAddUniquePoint={addUniquePoint}
+            onRemoveUniquePoint={removeUniquePoint}
+            aiSuggestions={aiSuggestions}
+            onFetchSuggestions={handleFetchUniquePointsSuggestions}
+            isLoading={isLoading}
+          />
+        );
+      case 5:
+        return (
+          <Step6Name
+            name={data.name}
+            onChangeName={updateName}
+            aiSuggestions={aiSuggestions}
+            onFetchSuggestions={handleFetchBusinessNamesSuggestions}
+            isLoading={isLoading}
+          />
+        );
+      case 6:
+        return (
+          <Step8UserProfile
+            userProfile={data.userProfile}
+            onUpdateProfile={updateUserProfile}
+          />
+        );
+      case 7:
+        return (
+          <Step9LiveCoding
+            landingPageCode={data.landingPageCode}
+            onGenerateProduct={handleGenerateProduct}
+            name={data.name}
+            isLoading={isLoading}
+            isTypingCode={isTypingCode}
+            visibleCodeLength={visibleCodeLength}
+            codeEndRef={codeEndRef}
+          />
+        );
+      case 8:
+        return (
+          <Step10MiseEnLigne
+            terminalLines={terminalLines}
+            terminalComplete={terminalComplete}
+            deployedUrl={data.deployedUrl}
+            reportUrl={data.reportUrl}
+          />
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <>
+      <div className="print:hidden min-h-screen flex flex-col">
+        {/* Header */}
+        <header className="flex items-center justify-between py-4 px-6 sm:px-8 w-full border-b border-gray-100/0 mb-8 sm:mb-12">
+          <div className="w-20">
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={handleBack}
+                className="p-2 -ml-2 text-white/50 hover:text-white rounded-full hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+            )}
+          </div>
+          <Link
+            href="/"
+            className="flex items-center justify-center gap-2 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity uppercase tracking-wider whitespace-nowrap"
+          >
+            <BotMessageSquare size={20} className="text-white"/>
+            <span>STATION AI</span>
+          </Link>
+          <div className="w-20" />
+        </header>
+ 
+        {/* Content area */}
+        <div
+          className={`flex-1 flex flex-col mx-auto w-full px-4 transition-all duration-500 ${
+            step === 3 || step === 7
+              ? 'max-w-[85rem]'
+              : step === 2
+              ? 'max-w-5xl'
+              : 'max-w-2xl'
+          }`}
+        >
+          <div className="flex-1 flex flex-col justify-center w-full relative overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, x: 15 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -15 }}
+                transition={{ duration: 0.25, ease: 'easeInOut' }}
+                className="w-full flex-grow flex flex-col justify-center"
+              >
+                {renderActiveStep()}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+ 
+          <div className="w-full max-w-md mx-auto mt-8 mb-auto">
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={isNextDisabled}
+              className="w-full h-12 bg-white text-black hover:bg-white/90 disabled:bg-white/5 disabled:text-white/20 disabled:border-white/5 border border-transparent rounded-full font-semibold transition-all duration-300 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer shadow-md font-sans"
+            >
+              {isLoading ? (
+                <Loader2 className="w-5 h-5 animate-spin" />
+              ) : step === 8 ? (
+                'Envoyer par e-mail & Terminer'
+              ) : step === 7 ? (
+                'Déployer'
+              ) : (
+                'Suivant'
+              )}
+            </button>
+          </div>
+ 
+          {/* Footer actions */}
+          <div className="mt-8 pt-8 pb-8 flex flex-col items-center">
+            {renderStepIndicator()}
+ 
+            <p className="text-xs text-text-secondary mt-6 flex items-center gap-1">
+              Privé & sécurisé. Consultez notre{' '}
+              <a href="#" className="underline hover:text-white transition-colors">
+                politique de confidentialité
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </div>
+ 
+      {/* Hidden printable report layout */}
+      <PrintableReport data={data} />
+ 
+      {/* Completion Modal */}
+      {showCompletionPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fade-in">
+          <div className="bg-zinc-900 border border-white/10 p-8 rounded-3xl max-w-md w-full text-center shadow-2xl relative overflow-hidden">
+            {/* Top decorative glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-1 bg-primary-orange blur-md" />
+            
+            {/* Celebration icon */}
+            <div className="mx-auto w-16 h-16 bg-primary-orange/20 text-primary-orange rounded-full flex items-center justify-center mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2.5" stroke="currentColor" className="w-8 h-8">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+              </svg>
+            </div>
+ 
+            <h3 className="text-2xl font-bold text-white mb-3">Félicitations !</h3>
+            <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+              Votre projet est maintenant incubé avec succès. Votre site internet est en ligne et un récapitulatif détaillé a été envoyé à votre adresse e-mail.
+            </p>
+ 
+            <button
+              onClick={handleFinishAndHome}
+              className="w-full py-3 px-6 bg-white text-black hover:bg-white/95 font-semibold rounded-full transition-all shadow-md"
+            >
+              Retour à l'accueil
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+

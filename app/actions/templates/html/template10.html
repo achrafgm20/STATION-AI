@@ -1,0 +1,337 @@
+<!-- Category: Automotive -->
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{name}} - {{location}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {{font_links}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["{{font_sans}}", "system-ui", "sans-serif"],
+              heading: ["{{font_heading}}", "system-ui", "sans-serif"],
+            },
+            colors: {
+              primary: {
+                50: "{{color_50}}",
+                100: "{{color_100}}",
+                500: "{{color_500}}",
+                600: "{{color_600}}",
+                700: "{{color_700}}",
+                900: "{{color_900}}",
+              },
+              accent: {
+                500: "{{accent_500}}",
+                600: "{{accent_600}}",
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      {{custom_css}}
+    </style>
+  </head>
+  <body class="bg-primary-50 text-slate-800 font-sans selection:bg-primary-100 selection:text-primary-900">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-primary-100/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#top" class="flex items-center gap-3 text-2xl font-bold font-heading text-primary-900">
+          {{logo_svg}}
+          <span>{{name}}</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+          <a class="hover:text-primary-600 transition-colors duration-200" href="#problem">Défis & Besoins</a>
+          <a class="hover:text-primary-600 transition-colors duration-200" href="#solution">Notre Expertise</a>
+          <a class="hover:text-primary-600 transition-colors duration-200" href="#offre">Prestations & Services</a>
+          <a class="hover:text-primary-600 transition-colors duration-200" href="#testimonials">Avis</a>
+        </nav>
+        <a class="inline-flex h-11 items-center justify-center rounded-xl bg-primary-600 px-6 font-bold text-white shadow-md shadow-primary-600/10 hover:bg-primary-700 hover:shadow-lg hover:shadow-primary-600/20 active:scale-[0.98] transition-all duration-200" href="{{whatsapp_url}}" target="_blank">
+          <i class="fa-solid fa-car mr-2"></i> Prendre RDV
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="relative min-h-[85vh] flex items-center justify-center text-center px-6 py-24 overflow-hidden bg-slate-900">
+        <img src="{{hero_image_url}}" alt="Automotive Workshop" class="absolute inset-0 w-full h-full object-cover opacity-50" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-transparent"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-white">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 bg-black/40 text-xs font-medium text-primary-100 mb-8 backdrop-blur-md">
+            <span class="w-2.5 h-2.5 rounded-full bg-primary-500 animate-pulse"></span>
+            Expertise et entretien automobile à {{location}}
+          </div>
+          <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight uppercase">
+            {{hero_title}}
+          </h1>
+          <p class="text-base sm:text-xl text-slate-200 mb-12 max-w-2xl mx-auto leading-relaxed">
+            {{hero_subtitle}}
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{{whatsapp_url}}" target="_blank" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary-600/25 hover:shadow-xl hover:shadow-primary-600/35 hover:-translate-y-0.5 active:scale-[0.98] active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-xl"></i> Prendre rendez-vous sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Story -->
+      <section id="problem" class="py-24 bg-white">
+        <div class="mx-auto max-w-5xl px-6 grid gap-12 lg:grid-cols-2 items-center">
+          <div class="space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Prendre Soin de Votre Véhicule</span>
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 font-heading uppercase">Vos Défis sur la Route</h2>
+            </div>
+            <p class="text-slate-650 leading-relaxed text-base">
+              {{problem_description}}
+            </p>
+            <div class="space-y-4 pt-2">
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-55 text-accent-600">
+                  <i class="fa-solid fa-circle-exclamation text-sm"></i>
+                </div>
+                <span class="font-medium text-slate-700 text-sm leading-normal">{{problem_point_1}}</span>
+              </div>
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-55 text-accent-600">
+                  <i class="fa-solid fa-circle-exclamation text-sm"></i>
+                </div>
+                <span class="font-medium text-slate-700 text-sm leading-normal">{{problem_point_2}}</span>
+              </div>
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-55 text-accent-600">
+                  <i class="fa-solid fa-circle-exclamation text-sm"></i>
+                </div>
+                <span class="font-medium text-slate-700 text-sm leading-normal">{{problem_point_3}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative min-h-[350px] lg:min-h-[400px] rounded-3xl overflow-hidden shadow-2xl group">
+            <img src="{{gallery_image_1}}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Automotive Check" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solution / Concept -->
+      <section id="solution" class="py-24 bg-primary-50/50">
+        <div class="mx-auto max-w-5xl px-6 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
+          <div class="relative min-h-[350px] lg:min-h-[400px] rounded-3xl overflow-hidden shadow-2xl lg:order-last group">
+            <img src="{{gallery_image_2}}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" alt="Automotive Repair" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent"></div>
+          </div>
+          <div class="space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Notre Engagement</span>
+              <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 font-heading uppercase">Une Prise en Charge Professionnelle</h2>
+            </div>
+            <p class="text-slate-650 leading-relaxed text-base">
+              {{solution_description}}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-5 bg-white rounded-2xl shadow-sm border border-primary-100 hover:shadow-md hover:border-primary-200 transition-all duration-200">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600 mb-4">
+                  <i class="{{benefit_1_icon}} text-xl"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm mb-1.5 leading-tight uppercase">{{benefit_1_title}}</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">{{benefit_1_desc}}</p>
+              </div>
+              <div class="p-5 bg-white rounded-2xl shadow-sm border border-primary-100 hover:shadow-md hover:border-primary-200 transition-all duration-200">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600 mb-4">
+                  <i class="{{benefit_2_icon}} text-xl"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm mb-1.5 leading-tight uppercase">{{benefit_2_title}}</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">{{benefit_2_desc}}</p>
+              </div>
+              <div class="p-5 bg-white rounded-2xl shadow-sm border border-primary-100 hover:shadow-md hover:border-primary-200 transition-all duration-200">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600 mb-4">
+                  <i class="{{benefit_3_icon}} text-xl"></i>
+                </div>
+                <h4 class="font-bold text-slate-800 text-sm mb-1.5 leading-tight uppercase">{{benefit_3_title}}</h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">{{benefit_3_desc}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offer / Programs Highlight -->
+      <section id="offre" class="py-24 bg-white">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Prestations & Forfaits</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 font-heading uppercase">Nos Formules</h2>
+            <p class="text-slate-650 mt-3 text-sm leading-relaxed">{{offer_description}}</p>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+              <div class="space-y-4">
+                <h3 class="font-bold font-heading text-xl text-slate-900 leading-snug uppercase">{{offer_bullet_1}}</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Diagnostic complet et révision standard avec vidange et contrôle de sécurité à {{location}}.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-8 w-full text-center bg-primary-600 text-white font-bold text-xs py-3 rounded-xl hover:bg-primary-700 transition duration-200">En savoir plus</a>
+            </div>
+            <div class="rounded-2xl bg-slate-950 p-6 shadow-xl flex flex-col justify-between text-white border-2 border-primary-500 relative overflow-hidden group">
+              <div class="absolute -right-8 -top-8 w-24 h-24 bg-primary-500/10 rounded-full blur-xl group-hover:bg-primary-500/20 transition-colors duration-300"></div>
+              <div class="space-y-4 relative z-10">
+                <span class="bg-primary-600 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2 inline-block">Populaire</span>
+                <h3 class="font-bold font-heading text-xl text-white leading-snug uppercase">{{offer_bullet_2}}</h3>
+                <p class="text-slate-400 text-xs leading-relaxed">Entretien intermédiaire avec vérification des freins, batterie, fluides et filtres à {{location}}.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-8 w-full text-center bg-primary-500 text-white font-bold text-xs py-3.5 rounded-xl hover:bg-primary-600 transition duration-200 relative z-10">Réserver le forfait</a>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow duration-200">
+              <div class="space-y-4">
+                <h3 class="font-bold font-heading text-xl text-slate-900 leading-snug uppercase">{{offer_bullet_3}}</h3>
+                <p class="text-slate-500 text-xs leading-relaxed">Prestations premium incluant réparations mécaniques complexes, parallélisme et remplacement de pièces certifiées.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-8 w-full text-center bg-primary-600 text-white font-bold text-xs py-3 rounded-xl hover:bg-primary-700 transition duration-200">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps / Comment ça marche -->
+      <section class="py-24 bg-primary-50/30">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-slate-900 font-heading uppercase">Un Service Simple & Rapide</h2>
+            <p class="text-slate-500 text-sm mt-2">Votre véhicule pris en charge en 3 étapes clés</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center bg-white p-8 rounded-3xl border border-primary-100/50 shadow-sm relative group hover:border-primary-200 transition-colors duration-250">
+              <div class="w-14 h-14 rounded-2xl bg-primary-50 text-primary-600 font-bold text-xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-200">1</div>
+              <h3 class="font-bold text-slate-800 text-base mb-3">{{step_1_title}}</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">{{step_1_desc}}</p>
+            </div>
+            <div class="text-center bg-white p-8 rounded-3xl border border-primary-100/50 shadow-sm relative group hover:border-primary-200 transition-colors duration-250">
+              <div class="w-14 h-14 rounded-2xl bg-primary-50 text-primary-600 font-bold text-xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-200">2</div>
+              <h3 class="font-bold text-slate-800 text-base mb-3">{{step_2_title}}</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">{{step_2_desc}}</p>
+            </div>
+            <div class="text-center bg-white p-8 rounded-3xl border border-primary-100/50 shadow-sm relative group hover:border-primary-200 transition-colors duration-250">
+              <div class="w-14 h-14 rounded-2xl bg-primary-50 text-primary-600 font-bold text-xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-200">3</div>
+              <h3 class="font-bold text-slate-800 text-base mb-3">{{step_3_title}}</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">{{step_3_desc}}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="py-24 bg-white">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="mb-16 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 font-heading uppercase">Ils nous confient leur véhicule</h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+            <article class="p-8 bg-primary-50/40 rounded-2xl border border-primary-100 flex flex-col justify-between shadow-sm">
+              <p class="text-slate-650 text-sm leading-relaxed italic">“{{testimonial_1_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-slate-900 text-xs">{{testimonial_1_name}}</h4>
+                  <small class="text-slate-450 text-[10px]">{{testimonial_1_role}}</small>
+              </div>
+            </article>
+            <article class="p-8 bg-primary-50/40 rounded-2xl border border-primary-100 flex flex-col justify-between shadow-sm">
+              <p class="text-slate-650 text-sm leading-relaxed italic">“{{testimonial_2_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-slate-900 text-xs">{{testimonial_2_name}}</h4>
+                  <small class="text-slate-450 text-[10px]">{{testimonial_2_role}}</small>
+              </div>
+            </article>
+            <article class="p-8 bg-primary-50/40 rounded-2xl border border-primary-100 flex flex-col justify-between shadow-sm">
+              <p class="text-slate-650 text-sm leading-relaxed italic">“{{testimonial_3_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-slate-900 text-xs">{{testimonial_3_name}}</h4>
+                  <small class="text-slate-450 text-[10px]">{{testimonial_3_role}}</small>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Point -->
+      <section class="py-24 bg-primary-900 text-white relative overflow-hidden">
+        <img src="{{gallery_image_3}}" class="absolute inset-0 w-full h-full object-cover opacity-15" alt="Quality Workshop" />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-950/80 to-primary-900/90"></div>
+        <div class="relative z-10 mx-auto max-w-4xl text-center px-6">
+          <h2 class="text-3xl md:text-5xl font-bold font-heading mb-6"><i class="{{trust_point_1_icon}} text-primary-400 mr-2"></i> {{trust_point_1_title}}</h2>
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-10">
+            {{trust_point_1_desc}} {{trust_point_2_desc}} Nous garantissons une sécurité de service et des interventions certifiées pour vos déplacements à {{location}}.
+          </p>
+          <a href="{{whatsapp_url}}" target="_blank" class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-8 font-bold text-primary-900 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg shadow-md active:translate-y-0">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Échanger sur WhatsApp <span>→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Form Contact -->
+      <section class="py-24 bg-white" id="contact">
+        <div class="mx-auto max-w-4xl px-6 grid gap-12 md:grid-cols-[1fr_1.2fr] items-center">
+          <div class="space-y-6">
+            <h2 class="text-3xl font-bold font-heading text-slate-900 leading-tight">Prenez Contact avec l'Atelier</h2>
+            <p class="text-slate-500 text-sm leading-relaxed">Nos conseillers et techniciens locaux à {{location}} sont à votre service pour vous proposer un devis ou planifier votre prochaine intervention.</p>
+            <div class="space-y-4 text-xs font-semibold text-slate-700">
+              <p><i class="fa-solid fa-location-dot text-primary-600 mr-2.5 text-sm"></i> {{location}}, Maroc</p>
+              <p><i class="fa-solid fa-phone text-primary-600 mr-2.5 text-sm"></i> +212 {{phone}}</p>
+              <p><i class="fa-solid fa-envelope text-primary-600 mr-2.5 text-sm"></i> {{email}}</p>
+            </div>
+          </div>
+          <form class="bg-primary-50/50 p-8 rounded-3xl border border-primary-100 flex flex-col gap-5 shadow-sm" action="{{whatsapp_url}}" target="_blank" method="GET">
+            <p class="font-bold text-sm text-slate-900">Demander un Devis ou un RDV express</p>
+            <input name="text" class="h-11 w-full rounded-xl border border-slate-200 bg-white px-4 text-xs outline-none focus:border-primary-600 transition-colors duration-200" type="text" placeholder="Votre nom" required />
+            <textarea class="h-24 w-full resize-none rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs outline-none focus:border-primary-600 transition-colors duration-200" placeholder="Modèle de votre véhicule, problème constaté ou prestation souhaitée..." required></textarea>
+            <button class="w-full min-h-11 rounded-xl bg-primary-600 text-white font-bold text-xs hover:bg-primary-700 shadow-md shadow-primary-600/15 hover:shadow-lg hover:shadow-primary-600/25 active:scale-[0.99] transition-all duration-200" type="submit">Prendre contact via WhatsApp</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900 text-xs">
+      <div class="mx-auto max-w-6xl px-6 grid gap-8 md:grid-cols-4">
+        <div class="space-y-4">
+          <a href="#top" class="text-xl font-bold font-heading text-white flex items-center gap-2">
+            {{logo_svg}}
+            <span>{{name}}</span>
+          </a>
+          <p class="leading-relaxed">Votre garage de confiance et spécialiste de l'entretien et de la réparation automobile à {{location}}.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-4">Navigation</h3>
+          <ul class="space-y-2.5">
+            <li><a href="#problem" class="hover:text-white transition-colors duration-200">Besoins</a></li>
+            <li><a href="#solution" class="hover:text-white transition-colors duration-200">Notre Expertise</a></li>
+            <li><a href="#offre" class="hover:text-white transition-colors duration-200">Prestations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-4">Contact</h3>
+          <ul class="space-y-2.5">
+            <li>{{location}}, Maroc</li>
+            <li>+212 {{phone}}</li>
+            <li>{{email}}</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-4">Horaires de l'Atelier</h3>
+          <p class="leading-relaxed">Lundi - Vendredi : 08:30 - 18:30<br>Samedi : 09:00 - 16:00</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl px-6 border-t border-slate-900 pt-8 mt-12 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-650">
+        <p>© 2026 {{name}}. Tous droits réservés.</p>
+        <p>Propulsé par Station Entrepreneur</p>
+      </div>
+    </footer>
+  </body>
+</html>

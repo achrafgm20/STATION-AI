@@ -1,0 +1,309 @@
+<!-- Category: Real Estate -->
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{name}} - {{location}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {{font_links}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["{{font_sans}}", "system-ui", "sans-serif"],
+              heading: ["{{font_heading}}", "Georgia", "serif"],
+            },
+            colors: {
+              primary: {
+                50: "{{color_50}}",
+                100: "{{color_100}}",
+                500: "{{color_500}}",
+                600: "{{color_600}}",
+                700: "{{color_700}}",
+                900: "{{color_900}}",
+              },
+              accent: {
+                500: "{{accent_500}}",
+                600: "{{accent_600}}",
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      {{custom_css}}
+    </style>
+  </head>
+  <body class="bg-primary-50 text-stone-800 font-sans selection:bg-primary-100 selection:text-primary-900">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-primary-100">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="#top" class="flex items-center gap-3 text-2xl font-bold font-heading text-primary-900">
+          {{logo_svg}}
+          <span>{{name}}</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-stone-600 md:flex">
+          <a class="hover:text-primary-600 transition" href="#problem">Marché Local</a>
+          <a class="hover:text-primary-600 transition" href="#solution">Approche</a>
+          <a class="hover:text-primary-600 transition" href="#offre">Nos Biens / Offres</a>
+          <a class="hover:text-primary-600 transition" href="#testimonials">Avis</a>
+        </nav>
+        <a class="inline-flex h-11 items-center justify-center rounded-xl bg-primary-600 px-6 font-bold text-white shadow-md shadow-primary-600/10 hover:bg-primary-700 transition" href="{{whatsapp_url}}" target="_blank">
+          <i class="fa-brands fa-whatsapp mr-2 text-lg"></i> Nous contacter
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="relative min-h-[80vh] flex items-center justify-center text-center px-6 py-20 overflow-hidden bg-stone-900">
+        <img src="{{hero_image_url}}" alt="Luxury Villa" class="absolute inset-0 w-full h-full object-cover opacity-60" />
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/40 to-transparent"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/20 bg-black/45 text-xs text-primary-100 mb-6 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
+            Conseil immobilier à {{location}}
+          </div>
+          <h1 class="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+            {{hero_title}}
+          </h1>
+          <p class="text-base sm:text-xl text-stone-200 mb-10 max-w-2xl mx-auto leading-relaxed">
+            {{hero_subtitle}}
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="{{whatsapp_url}}" target="_blank" class="bg-primary-600 hover:bg-primary-700 text-white px-8 py-3.5 rounded-xl font-bold text-lg transition shadow-lg shadow-primary-600/25 flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-xl"></i> Discuter sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Problem Story -->
+      <section id="problem" class="py-20 bg-white">
+        <div class="mx-auto max-w-5xl px-6 grid gap-12 lg:grid-cols-2 items-center">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Les défis de l'immobilier</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 font-heading mb-6">Sécuriser votre investissement</h2>
+            <p class="text-stone-600 leading-relaxed text-base mb-6">
+              {{problem_description}}
+            </p>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3"><i class="fa-solid fa-circle-exclamation text-accent-500"></i> <span class="font-medium text-stone-800 text-sm">{{problem_point_1}}</span></div>
+              <div class="flex items-center gap-3"><i class="fa-solid fa-circle-exclamation text-accent-500"></i> <span class="font-medium text-stone-800 text-sm">{{problem_point_2}}</span></div>
+              <div class="flex items-center gap-3"><i class="fa-solid fa-circle-exclamation text-accent-500"></i> <span class="font-medium text-stone-800 text-sm">{{problem_point_3}}</span></div>
+            </div>
+          </div>
+          <div class="relative min-h-[300px] rounded-3xl overflow-hidden shadow-xl">
+            <img src="{{gallery_image_1}}" class="absolute inset-0 w-full h-full object-cover" alt="Property Consultation" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Solution / Concept -->
+      <section id="solution" class="py-20 bg-primary-50/50">
+        <div class="mx-auto max-w-5xl px-6 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
+          <div class="relative min-h-[300px] rounded-3xl overflow-hidden shadow-xl lg:order-last">
+            <img src="{{gallery_image_2}}" class="absolute inset-0 w-full h-full object-cover" alt="Luxury Interior" />
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Notre Méthode</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 font-heading mb-6">Une Expertise Globale & Transparente</h2>
+            <p class="text-stone-600 leading-relaxed text-base mb-6">
+              {{solution_description}}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 bg-white rounded-2xl shadow-sm border border-primary-100">
+                <i class="{{benefit_1_icon}} text-primary-600 text-2xl mb-2 block"></i>
+                <h4 class="font-bold text-stone-800 text-sm mb-1">{{benefit_1_title}}</h4>
+                <p class="text-[11px] text-stone-500 leading-relaxed">{{benefit_1_desc}}</p>
+              </div>
+              <div class="p-4 bg-white rounded-2xl shadow-sm border border-primary-100">
+                <i class="{{benefit_2_icon}} text-primary-600 text-2xl mb-2 block"></i>
+                <h4 class="font-bold text-stone-800 text-sm mb-1">{{benefit_2_title}}</h4>
+                <p class="text-[11px] text-stone-500 leading-relaxed">{{benefit_2_desc}}</p>
+              </div>
+              <div class="p-4 bg-white rounded-2xl shadow-sm border border-primary-100">
+                <i class="{{benefit_3_icon}} text-primary-600 text-2xl mb-2 block"></i>
+                <h4 class="font-bold text-stone-800 text-sm mb-1">{{benefit_3_title}}</h4>
+                <p class="text-[11px] text-stone-500 leading-relaxed">{{benefit_3_desc}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offer / Catalog Highlight -->
+      <section id="offre" class="py-20 bg-white">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary-600 block mb-2">Nos Solutions sur Mesure</span>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 font-heading">Nos Formules</h2>
+            <p class="text-stone-600 mt-3 text-sm">{{offer_description}}</p>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold font-heading text-xl text-stone-900 mb-2">{{offer_bullet_1}}</h3>
+                <p class="text-stone-500 text-xs">Accompagnement dans la recherche de biens correspondants à vos critères stricts à {{location}}.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-6 w-full text-center bg-primary-600 text-white font-bold text-xs py-2 rounded-lg hover:bg-primary-700 transition">Prendre contact</a>
+            </div>
+            <div class="rounded-2xl bg-stone-900 p-6 shadow-md flex flex-col justify-between text-white border-2 border-primary-500">
+              <div>
+                <span class="bg-primary-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider mb-2 inline-block">Premium</span>
+                <h3 class="font-bold font-heading text-xl text-white mb-2">{{offer_bullet_2}}</h3>
+                <p class="text-stone-400 text-xs">Recherche exclusive, négociation avancée et sécurisation juridique complète de vos transactions.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-6 w-full text-center bg-primary-500 text-white font-bold text-xs py-2.5 rounded-lg hover:bg-primary-600 transition">Prendre contact</a>
+            </div>
+            <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold font-heading text-xl text-stone-900 mb-2">{{offer_bullet_3}}</h3>
+                <p class="text-stone-500 text-xs">Conseil patrimonial et optimisation fiscale pour vos investissements locatifs à {{location}}.</p>
+              </div>
+              <a href="{{whatsapp_url}}" target="_blank" class="mt-6 w-full text-center bg-primary-600 text-white font-bold text-xs py-2 rounded-lg hover:bg-primary-700 transition">Prendre contact</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Steps / Comment ça marche -->
+      <section class="py-20 bg-primary-50/30">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-stone-900 font-heading">Votre Parcours Acquisition</h2>
+            <p class="text-stone-500 text-sm mt-2">Un processus transparent pour avancer en toute confiance</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center bg-white p-6 rounded-2xl border border-primary-100 shadow-sm">
+              <span class="w-12 h-12 rounded-full bg-primary-100 text-primary-900 font-bold text-lg flex items-center justify-center mx-auto mb-4">1</span>
+              <h3 class="font-bold text-stone-800 text-base mb-2">{{step_1_title}}</h3>
+              <p class="text-stone-500 text-xs leading-relaxed">{{step_1_desc}}</p>
+            </div>
+            <div class="text-center bg-white p-6 rounded-2xl border border-primary-100 shadow-sm">
+              <span class="w-12 h-12 rounded-full bg-primary-100 text-primary-900 font-bold text-lg flex items-center justify-center mx-auto mb-4">2</span>
+              <h3 class="font-bold text-stone-800 text-base mb-2">{{step_2_title}}</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">{{step_2_desc}}</p>
+            </div>
+            <div class="text-center bg-white p-6 rounded-2xl border border-primary-100 shadow-sm">
+              <span class="w-12 h-12 rounded-full bg-primary-100 text-primary-900 font-bold text-lg flex items-center justify-center mx-auto mb-4">3</span>
+              <h3 class="font-bold text-stone-800 text-base mb-2">{{step_3_title}}</h3>
+              <p class="text-slate-500 text-xs leading-relaxed">{{step_3_desc}}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section id="testimonials" class="py-20 bg-white">
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="mb-14 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900 font-heading">Ils nous ont fait confiance</h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+            <article class="p-6 bg-primary-50/50 rounded-2xl border border-primary-100 flex flex-col justify-between">
+              <p class="text-stone-600 text-sm leading-relaxed italic">“{{testimonial_1_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-stone-950 text-xs">{{testimonial_1_name}}</h4>
+                  <small class="text-stone-450 text-[10px]">{{testimonial_1_role}}</small>
+              </div>
+            </article>
+            <article class="p-6 bg-primary-50/50 rounded-2xl border border-primary-100 flex flex-col justify-between">
+              <p class="text-stone-600 text-sm leading-relaxed italic">“{{testimonial_2_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-stone-950 text-xs">{{testimonial_2_name}}</h4>
+                  <small class="text-stone-450 text-[10px]">{{testimonial_2_role}}</small>
+              </div>
+            </article>
+            <article class="p-6 bg-primary-50/50 rounded-2xl border border-primary-100 flex flex-col justify-between">
+              <p class="text-stone-600 text-sm leading-relaxed italic">“{{testimonial_3_quote}}”</p>
+              <div class="mt-4">
+                <h4 class="font-bold text-stone-950 text-xs">{{testimonial_3_name}}</h4>
+                  <small class="text-stone-450 text-[10px]">{{testimonial_3_role}}</small>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Point -->
+      <section class="py-20 bg-primary-900 text-white relative overflow-hidden">
+        <img src="{{gallery_image_3}}" class="absolute inset-0 w-full h-full object-cover opacity-15" alt="Trust" />
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-950/70 to-primary-900/80"></div>
+        <div class="relative z-10 mx-auto max-w-4xl text-center px-6">
+          <h2 class="text-3xl md:text-5xl font-bold font-heading mb-6"><i class="{{trust_point_1_icon}} text-primary-400 mr-2"></i> {{trust_point_1_title}}</h2>
+          <p class="text-stone-200 text-base leading-7 max-w-2xl mx-auto mb-8">
+            {{trust_point_1_desc}} {{trust_point_2_desc}} Nous garantissons une sécurité juridique et financière maximale pour vos projets immobiliers à {{location}}.
+          </p>
+          <a href="{{whatsapp_url}}" target="_blank" class="inline-flex min-h-12 items-center gap-2 rounded-xl bg-white px-8 font-bold text-primary-900 transition hover:-translate-y-0.5 shadow-lg">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Échanger sur WhatsApp <span>→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Form Contact -->
+      <section class="py-20 bg-white" id="contact">
+        <div class="mx-auto max-w-4xl px-6 grid gap-10 md:grid-cols-[1fr_1.2fr] items-center">
+          <div>
+            <h2 class="text-2xl font-bold font-heading text-stone-900 mb-4">Parlons Immobilier</h2>
+            <p class="text-stone-500 text-xs leading-relaxed mb-6">Nos experts immobiliers locaux à {{location}} vous guident et vous orientent dans le choix de votre futur investissement.</p>
+            <div class="space-y-4 text-xs font-semibold text-stone-700">
+              <p><i class="fa-solid fa-location-dot text-primary-600 mr-2 text-sm"></i> {{location}}, Maroc</p>
+              <p><i class="fa-solid fa-phone text-primary-600 mr-2 text-sm"></i> +212 {{phone}}</p>
+              <p><i class="fa-solid fa-envelope text-primary-600 mr-2 text-sm"></i> {{email}}</p>
+            </div>
+          </div>
+          <form class="bg-primary-50/50 p-6 rounded-2xl border border-primary-100 flex flex-col gap-4" action="{{whatsapp_url}}" target="_blank" method="GET">
+            <p class="font-bold text-sm text-stone-900">Demande d'informations / Cadrage de budget</p>
+            <input name="text" class="h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-xs outline-none focus:border-primary-600" type="text" placeholder="Votre nom" required />
+            <textarea class="h-20 w-full resize-none rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs outline-none focus:border-primary-600" placeholder="Type de bien recherché..." required></textarea>
+            <button class="w-full min-h-10 rounded-xl bg-primary-600 text-white font-bold text-xs hover:bg-primary-700 transition shadow-md shadow-primary-600/15" type="submit">Envoyer via WhatsApp</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-12 border-t border-stone-900 text-xs">
+      <div class="mx-auto max-w-6xl px-6 grid gap-8 md:grid-cols-4">
+        <div>
+          <a href="#top" class="text-xl font-bold font-heading text-white flex items-center gap-2 mb-4">
+            {{logo_svg}}
+            <span>{{name}}</span>
+          </a>
+          <p class="leading-relaxed">Votre agence conseil et courtage de confiance à {{location}}.</p>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-3">Navigation</h3>
+          <ul class="space-y-2">
+            <li><a href="#problem" class="hover:text-white">Marché Local</a></li>
+            <li><a href="#solution" class="hover:text-white">Approche</a></li>
+            <li><a href="#offre" class="hover:text-white">Formules</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-3">Contact</h3>
+          <ul class="space-y-2">
+            <li>{{location}}, Maroc</li>
+            <li>+212 {{phone}}</li>
+            <li>{{email}}</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-white mb-3">Horaires</h3>
+          <p class="leading-relaxed">Lundi - Vendredi : 09:00 - 18:30</p>
+        </div>
+      </div>
+      <div class="mx-auto max-w-6xl px-6 border-t border-stone-900 pt-8 mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-stone-650">
+        <p>© 2026 {{name}}. Tous droits réservés.</p>
+        <p>Propulsé par Station Entrepreneur</p>
+      </div>
+    </footer>
+  </body>
+</html>
