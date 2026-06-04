@@ -8,19 +8,27 @@ export async function POST(req: Request) {
     const id = data.id || crypto.randomUUID();
     const slug = data.name ? data.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : 'default-project';
     
-    // Define the directory for the project under public/deployments
-    const projectDir = path.join(process.cwd(), 'public', 'deployments', slug);
-    if (!fs.existsSync(projectDir)) {
-      fs.mkdirSync(projectDir, { recursive: true });
-    }
-
-    // Write the report details (the JSON) to report.json in that folder
-    const reportPath = path.join(projectDir, 'report.json');
-    fs.writeFileSync(reportPath, JSON.stringify({ id, ...data }, null, 2));
-
-    // Also write index.html / landing page if present to keep code base in one folder
-    if (data.landingPageCode) {
-      fs.writeFileSync(path.join(projectDir, 'index.html'), data.landingPageCode);
+    let projectDir = path.join(process.cwd(), 'public', 'deployments', slug);
+    try {
+      if (!fs.existsSync(projectDir)) {
+        fs.mkdirSync(projectDir, { recursive: true });
+      }
+      const reportPath = path.join(projectDir, 'report.json');
+      fs.writeFileSync(reportPath, JSON.stringify({ id, ...data }, null, 2));
+      if (data.landingPageCode) {
+        fs.writeFileSync(path.join(projectDir, 'index.html'), data.landingPageCode);
+      }
+    } catch (writeError) {
+      console.warn('Persisting report to public deployments failed, falling back to /tmp:', writeError);
+      projectDir = path.join('/tmp', 'deployments', slug);
+      if (!fs.existsSync(projectDir)) {
+        fs.mkdirSync(projectDir, { recursive: true });
+      }
+      const reportPath = path.join(projectDir, 'report.json');
+      fs.writeFileSync(reportPath, JSON.stringify({ id, ...data }, null, 2));
+      if (data.landingPageCode) {
+        fs.writeFileSync(path.join(projectDir, 'index.html'), data.landingPageCode);
+      }
     }
 
     return NextResponse.json({ id, slug });
@@ -39,27 +47,34 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Report ID required' }, { status: 400 });
     }
 
-    // Locate the report.json inside the deployments folder hierarchy
-    const deploymentsDir = path.join(process.cwd(), 'public', 'deployments');
-    if (!fs.existsSync(deploymentsDir)) {
-      return NextResponse.json({ error: 'No deployments found' }, { status: 404 });
-    }
+    const searchDirs = [
+      path.join(process.cwd(), 'public', 'deployments'),
+      path.join('/tmp', 'deployments')
+    ];
 
-    const projects = fs.readdirSync(deploymentsDir);
-    for (const project of projects) {
-      const projectPath = path.join(deploymentsDir, project);
-      if (fs.statSync(projectPath).isDirectory()) {
-        const reportFile = path.join(projectPath, 'report.json');
-        if (fs.existsSync(reportFile)) {
-          const content = fs.readFileSync(reportFile, 'utf-8');
-          try {
-            const reportData = JSON.parse(content);
-            if (reportData.id === id) {
-              return NextResponse.json({ data: reportData });
+    for (const deploymentsDir of searchDirs) {
+      if (fs.existsSync(deploymentsDir)) {
+        try {
+          const projects = fs.readdirSync(deploymentsDir);
+          for (const project of projects) {
+            const projectPath = path.join(deploymentsDir, project);
+            try {
+              if (fs.statSync(projectPath).isDirectory()) {
+                const reportFile = path.join(projectPath, 'report.json');
+                if (fs.existsSync(reportFile)) {
+                  const content = fs.readFileSync(reportFile, 'utf-8');
+                  const reportData = JSON.parse(content);
+                  if (reportData.id === id) {
+                    return NextResponse.json({ data: reportData });
+                  }
+                }
+              }
+            } catch (innerErr) {
+              console.error('JSON parsing or status check error for project:', projectPath, innerErr);
             }
-          } catch (e) {
-            console.error('JSON parsing error for report:', reportFile, e);
           }
+        } catch (dirErr) {
+          console.error('Error listing directory:', deploymentsDir, dirErr);
         }
       }
     }

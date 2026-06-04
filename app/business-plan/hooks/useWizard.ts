@@ -340,30 +340,37 @@ export default function useWizard() {
           const res = await deployLandingPage(data.name, data.landingPageCode || '');
           if (res.success && res.url) {
             
-            // Generate mobile report URL using the same host IP address as deploy
+            // Generate mobile report URL dynamically using a base64 encoded payload for stateless reliability on Vercel
             let generatedReportUrl = '';
             try {
-              const reportRes = await fetch('/api/report', {
+              const cleanData = { ...data, landingPageCode: undefined };
+              const str = JSON.stringify(cleanData);
+              const bytes = new TextEncoder().encode(str);
+              const binString = String.fromCodePoint(...bytes);
+              const base64 = btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+              
+              let deployHost = typeof window !== 'undefined' ? window.location.host : 'localhost:3000';
+              try {
+                const urlObj = new URL(res.url);
+                deployHost = urlObj.host;
+              } catch(e) {
+                console.error('URL parse failed', e);
+              }
+              const protocol = deployHost.startsWith('localhost') || deployHost.startsWith('127.0.0.1') ? 'http' : 'https';
+              generatedReportUrl = `${protocol}://${deployHost}/report/${base64}`;
+            } catch (b64Error) {
+              console.error('Failed to encode base64 report URL:', b64Error);
+            }
+
+            // Trigger background POST to save report on server (/tmp or public) as a backup
+            try {
+              fetch('/api/report', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
-              });
-              if (reportRes.ok) {
-                const { id } = await reportRes.json();
-                
-                // Parse the host/IP from res.url to use for reportUrl
-                let deployHost = typeof window !== 'undefined' ? window.location.host : 'localhost:3000';
-                try {
-                  const urlObj = new URL(res.url);
-                  deployHost = urlObj.host;
-                } catch(e) {
-                  console.error('URL parse failed', e);
-                }
-                
-                generatedReportUrl = `http://${deployHost}/report/${id}`;
-              }
-            } catch(err) {
-              console.error('Failed to save mobile report', err);
+              }).catch((e) => console.error('Background report save failed:', e));
+            } catch (err) {
+              console.error('Failed to run fetch for mobile report backup:', err);
             }
 
             setData((prev) => ({

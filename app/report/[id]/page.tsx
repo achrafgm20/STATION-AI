@@ -15,6 +15,23 @@ export default function ReportViewer({ params }: { params: Promise<{ id: string 
       try {
         if (!id) return;
         
+        // 1. Try decoding as base64 client-side first for stateless Vercel URLs (supports French UTF-8 accents)
+        try {
+          const base64 = id.replace(/-/g, '+').replace(/_/g, '/');
+          const binString = atob(base64);
+          const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0) || 0);
+          const str = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(str);
+          if (parsed && typeof parsed === 'object' && parsed.idea) {
+            setData(parsed);
+            setLoading(false);
+            return;
+          }
+        } catch (e) {
+          // Not a valid base64 JSON, fall back to API fetching
+        }
+        
+        // 2. Fall back to API route
         const res = await fetch(`/api/report?id=${id}`);
         if (!res.ok) {
           throw new Error('Report introuvable ou expiré.');

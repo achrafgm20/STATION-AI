@@ -3,6 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import os from 'os';
+import { headers } from 'next/headers';
 import { masterTemplate } from './templates/master';
 import { presets } from './templates/presets';
 
@@ -565,32 +566,47 @@ JSON keys to generate:
 export async function deployLandingPage(name: string, htmlCode: string) {
   try {
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const projectDir = path.join(process.cwd(), 'public', 'deployments', slug);
+    let projectDir = path.join(process.cwd(), 'public', 'deployments', slug);
     
-    if (!fs.existsSync(projectDir)) {
-      fs.mkdirSync(projectDir, { recursive: true });
+    try {
+      if (!fs.existsSync(projectDir)) {
+        fs.mkdirSync(projectDir, { recursive: true });
+      }
+      fs.writeFileSync(path.join(projectDir, 'index.html'), htmlCode);
+    } catch (writeError) {
+      console.warn('Writing to public deployments directory failed, falling back to /tmp:', writeError);
+      projectDir = path.join('/tmp', 'deployments', slug);
+      if (!fs.existsSync(projectDir)) {
+        fs.mkdirSync(projectDir, { recursive: true });
+      }
+      fs.writeFileSync(path.join(projectDir, 'index.html'), htmlCode);
     }
     
-    // Write code to a folder-based codebase location (index.html)
-    fs.writeFileSync(path.join(projectDir, 'index.html'), htmlCode);
-    
-    let localIP = '192.168.1.8'; // Primary requested local network IP for local phone testing
-    const interfaces = os.networkInterfaces();
-    for (const devName of Object.keys(interfaces)) {
-      const ifaceList = interfaces[devName] || [];
-      for (const iface of ifaceList) {
-        if (iface.family === 'IPv4' && !iface.internal) {
-          // If we found a valid local area connection IP, prioritize it
-          localIP = iface.address;
-          break;
+    let baseUrl = '';
+    try {
+      const headersList = await headers();
+      const host = headersList.get('host') || 'localhost:3000';
+      const protocol = host.startsWith('localhost') || host.startsWith('127.0.0.1') ? 'http' : 'https';
+      baseUrl = `${protocol}://${host}`;
+    } catch (e) {
+      let localIP = '192.168.1.8';
+      const interfaces = os.networkInterfaces();
+      for (const devName of Object.keys(interfaces)) {
+        const ifaceList = interfaces[devName] || [];
+        for (const iface of ifaceList) {
+          if (iface.family === 'IPv4' && !iface.internal) {
+            localIP = iface.address;
+            break;
+          }
         }
       }
+      baseUrl = `http://${localIP}:3000`;
     }
     
     return {
       success: true,
-      url: `http://${localIP}:3000/deployments/${slug}/index.html`,
-      relativePath: `/deployments/${slug}/index.html`
+      url: `${baseUrl}/deployments/${slug}`,
+      relativePath: `/deployments/${slug}`
     };
   } catch (error) {
     console.error('Deployment failed:', error);
