@@ -20,8 +20,13 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "Studio Entrepreneur",
-  description: "Le Studio Créatif",
+  title: "L'Incubateur Express",
+  description: "L'Incubateur Express - Créez votre business plan et votre landing page en 3 minutes grâce à l'IA.",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -31,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="fr"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${lora.variable} h-full antialiased`}
     >

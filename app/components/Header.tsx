@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { BotMessageSquare } from 'lucide-react';
 import Link from 'next/link';
 
 export default function Header() {
@@ -20,9 +19,11 @@ export default function Header() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="flex items-center"
         >
-          <Link href="/" className="flex items-center gap-2 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity uppercase tracking-wider whitespace-nowrap">
-            <BotMessageSquare size={20}/>
-            <span>STATION AI</span>
+          <Link href="/" className="flex items-center gap-2.5 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity whitespace-nowrap">
+            <img src="/logo.png" alt="Incubateur Logo" className="h-7 w-auto object-contain" />
+            <span className="font-sans text-sm sm:text-base tracking-normal text-white">L'Incubateur Express</span>
+            <span className="text-primary-orange font-mono text-xs sm:text-sm lowercase">x</span>
+            <img src="/Orange_logo.svg" alt="Orange Logo" className="h-5 w-auto rounded-[3px] ml-0.5" />
           </Link>
         </motion.div>
 
