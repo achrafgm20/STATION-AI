@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronLeft, Loader2, BotMessageSquare } from 'lucide-react';
+import { ChevronLeft, Loader2 } from 'lucide-react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -222,10 +222,12 @@ export default function WizardClient() {
           </div>
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity uppercase tracking-wider whitespace-nowrap"
+            className="flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity whitespace-nowrap"
           >
-            <BotMessageSquare size={20} className="text-white"/>
-            <span>STATION AI</span>
+            <img src="/logo.png" alt="Incubateur Logo" className="h-7 w-auto object-contain" />
+            <span className="font-sans text-sm sm:text-base tracking-normal text-white">L'Incubateur Express</span>
+            <span className="text-primary-orange font-mono text-xs sm:text-sm lowercase">x</span>
+            <img src="/Orange_logo.svg" alt="Orange Logo" className="h-5 w-auto rounded-[3px] ml-0.5" />
           </Link>
           <div className="w-20" />
         </header>

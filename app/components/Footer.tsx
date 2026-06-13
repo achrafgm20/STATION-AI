@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { BotMessageSquare } from 'lucide-react';
 
 // const LogoIcon = () => (
 //   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
@@ -32,9 +31,11 @@ export default function Footer() {
           
           {/* Logo Column */}
           <div className="md:col-span-2 flex flex-col gap-4 text-left">
-            <Link href="/" onClick={scrollToTop} className="flex items-center gap-2 text-base font-bold text-white no-underline uppercase tracking-wider whitespace-nowrap">
-              <BotMessageSquare size={20}/>
-              <span>STATION AI</span>
+            <Link href="/" onClick={scrollToTop} className="flex items-center gap-2.5 text-base font-bold text-white no-underline whitespace-nowrap">
+              <img src="/logo.png" alt="Incubateur Logo" className="h-7 w-auto object-contain" />
+              <span className="font-sans text-sm tracking-normal text-white">L'Incubateur Express</span>
+              <span className="text-primary-orange font-mono text-xs lowercase">x</span>
+              <img src="/Orange_logo.svg" alt="Orange Logo" className="h-4.5 w-auto rounded-[3px] ml-0.5" />
             </Link>
             <p className="text-xs text-white/40 max-w-sm leading-relaxed">
               Le Studio Entrepreneur augmenté par l'intelligence artificielle. Créez des stratégies claires et lancez des sites vitrines instantanément.
@@ -65,7 +66,7 @@ export default function Footer() {
         {/* Bottom Row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left">
           <span className="text-[10px] text-white/30">
-            © 2026 STATION AI. Tous droits réservés.
+            © 2026 L'Incubateur Express. Tous droits réservés.
           </span>
           <span className="text-[10px] text-white/20">
             Conçu pour les entrepreneurs modernes.

@@ -131,7 +131,7 @@ export default function Hero() {
           variants={itemVariants}
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white/80 text-[11px] font-medium tracking-wide mb-8"
         >
-          <span>✦</span> Announcig Incubation v2.0
+          <span>✦</span> Announcig Incubation V2.0
         </motion.div>
 
         {/* Headline */}
