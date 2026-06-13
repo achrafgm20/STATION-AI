@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Mic, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { transcribeAudio } from '../actions/ai';
+import OnboardingAssistant from '../business-plan/components/OnboardingAssistant';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -261,6 +262,7 @@ export default function Hero() {
           </div>
         </motion.div> */}
       </motion.div>
+      <OnboardingAssistant step={0} />
     </section>
   );
 }

@@ -15,6 +15,7 @@ import Step8UserProfile from './components/Step8UserProfile';
 import Step9LiveCoding from './components/Step9LiveCoding';
 import Step10MiseEnLigne from './components/Step10MiseEnLigne';
 import PrintableReport from './components/PrintableReport';
+import OnboardingAssistant from './components/OnboardingAssistant';
 
 export default function WizardClient() {
   const {
@@ -295,6 +296,9 @@ export default function WizardClient() {
  
       {/* Hidden printable report layout */}
       <PrintableReport data={data} />
+ 
+      {/* Onboarding Assistant Mentor Avatar */}
+      <OnboardingAssistant step={step} />
  
       {/* Completion Modal */}
       {showCompletionPopup && (
