@@ -259,7 +259,7 @@ export default function OnboardingAssistant({ step }: OnboardingAssistantProps) 
                 {/* Mini avatar */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/ai-avatar.png"
+                  src="/Ai.png"
                   alt="Mini Avatar"
                   className="w-6 h-6 rounded-full border border-primary-orange/40 object-cover mt-0.5 flex-shrink-0"
                 />
@@ -296,7 +296,7 @@ export default function OnboardingAssistant({ step }: OnboardingAssistantProps) 
                   <div className="relative">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/ai-avatar.png"
+                      src="/Ai.png"
                       alt="AI Mentor Avatar"
                       className="w-10 h-10 rounded-full object-cover border border-primary-orange/40 shadow-[0_0_10px_rgba(255,121,0,0.3)]"
                     />
@@ -569,7 +569,7 @@ export default function OnboardingAssistant({ step }: OnboardingAssistantProps) 
               {/* Avatar Image */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/ai-avatar.png"
+                src="/Ai.png"
                 alt="AI Mentor Avatar"
                 className="w-12 h-12 rounded-full object-cover border border-primary-orange/20 group-hover:border-primary-orange/40 transition-colors"
               />

@@ -49,7 +49,7 @@ export default function Step8UserProfile({
             type="text"
             value={profile.fullName}
             onChange={(e) => onUpdateProfile({ fullName: e.target.value })}
-            placeholder="Ex : Achraf Goumri"
+            placeholder="Ex : Orange digital center"
             className="w-full h-12 px-4 rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 shadow-sm text-sm placeholder-white/20 transition-all duration-300"
           />
         </div>
@@ -60,7 +60,7 @@ export default function Step8UserProfile({
             type="email"
             value={profile.email}
             onChange={(e) => onUpdateProfile({ email: e.target.value })}
-            placeholder="Ex : achraf@exemple.com"
+            placeholder="Ex : ODC@Orange.com"
             className="w-full h-12 px-4 rounded-xl border border-white/10 bg-white/5 text-white focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 shadow-sm text-sm placeholder-white/20 transition-all duration-300"
           />
         </div>
