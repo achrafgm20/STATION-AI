@@ -191,11 +191,11 @@ export default function useWizard() {
     isInitialized,
   ]);
 
-  // Auto-generate unique points on Step 4 (previously step 5)
+  // Auto-generate unique points on Step 5 (previously step 4)
   useEffect(() => {
     if (!isInitialized) return;
 
-    if (step === 4 && data.idea.trim() && data.location.trim() && !isLoading) {
+    if (step === 5 && data.idea.trim() && data.location.trim() && !isLoading) {
       const inputsMatch =
         data.lastUniquePointsInputs &&
         data.lastUniquePointsInputs.idea === data.idea &&
@@ -233,11 +233,11 @@ export default function useWizard() {
     isInitialized,
   ]);
 
-  // Auto-generate business names on Step 5 (previously step 6)
+  // Auto-generate business names on Step 6 (previously step 5)
   useEffect(() => {
     if (!isInitialized) return;
 
-    if (step === 5 && data.idea.trim() && data.location.trim() && !isLoading) {
+    if (step === 6 && data.idea.trim() && data.location.trim() && !isLoading) {
       const inputsMatch =
         data.lastBusinessNamesInputs &&
         data.lastBusinessNamesInputs.idea === data.idea &&
@@ -573,17 +573,22 @@ export default function useWizard() {
     }
 
     if (step === 3) {
+      setStep(4);
+      return;
+    }
+
+    if (step === 4) {
       const inputsMatch =
         data.lastUniquePointsInputs &&
         data.lastUniquePointsInputs.idea === data.idea &&
         data.lastUniquePointsInputs.location === data.location;
 
       if (data.uniquePoints.length > 0 && aiSuggestions.length > 0 && inputsMatch) {
-        setStep(4);
+        setStep(5);
         return;
       }
       setIsLoading(true);
-      setStep(4);
+      setStep(5);
       try {
         const ideas = await generateUniqueIdeas(data.idea, data.location);
         setAiSuggestions(ideas);
@@ -602,7 +607,7 @@ export default function useWizard() {
       return;
     }
 
-    if (step === 4) {
+    if (step === 5) {
       const inputsMatch =
         data.lastBusinessNamesInputs &&
         data.lastBusinessNamesInputs.idea === data.idea &&
@@ -611,11 +616,11 @@ export default function useWizard() {
           JSON.stringify(data.uniquePoints);
 
       if (data.name && aiSuggestions.length > 0 && inputsMatch) {
-        setStep(5);
+        setStep(6);
         return;
       }
       setIsLoading(true);
-      setStep(5);
+      setStep(6);
       try {
         const names = await generateBusinessNames(
           data.idea,
@@ -639,11 +644,6 @@ export default function useWizard() {
       return;
     }
 
-    if (step === 5) {
-      setStep(6);
-      return;
-    }
-
     if (step === 6) {
       setStep(7);
       return;
@@ -655,6 +655,11 @@ export default function useWizard() {
     }
 
     if (step === 8) {
+      setStep(9);
+      return;
+    }
+
+    if (step === 9) {
       console.log('Final Data:', data);
       setIsLoading(true);
       try {
@@ -818,6 +823,38 @@ export default function useWizard() {
     }));
   };
 
+  const updateFinancialPlan = (fields: Partial<NonNullable<WizardData['strategy']>['financialPlan']>) => {
+    setData((prev) => {
+      if (!prev.strategy) return prev;
+      return {
+        ...prev,
+        strategy: {
+          ...prev.strategy,
+          financialPlan: {
+            ...prev.strategy.financialPlan,
+            ...fields
+          }
+        }
+      };
+    });
+  };
+
+  const updateMarketingStrategy = (fields: Partial<NonNullable<WizardData['strategy']>['marketingStrategy']>) => {
+    setData((prev) => {
+      if (!prev.strategy) return prev;
+      return {
+        ...prev,
+        strategy: {
+          ...prev.strategy,
+          marketingStrategy: {
+            ...prev.strategy.marketingStrategy,
+            ...fields
+          }
+        }
+      };
+    });
+  };
+
   return {
     step,
     visibleCitiesCount,
@@ -851,6 +888,8 @@ export default function useWizard() {
     removeUniquePoint,
     updateClarification,
     updateUserProfile,
+    updateFinancialPlan,
+    updateMarketingStrategy,
     setEditingBlock,
   };
 }

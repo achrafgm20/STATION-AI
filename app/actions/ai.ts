@@ -183,13 +183,22 @@ We have a business concept clarified as follows:
 - Location: "${location}"
 - Problem: "${problem}"
 - Target: "${target}"
-- Solution: "${solution}"
-- Offer: "${offer}"
-
-Task:
+- STask:
 1. Generate the 9 components of the Business Model Canvas (BMC) for this startup.
 2. Generate a mini market study targeted specifically on the location "${location}" (and its surrounding economic region in Morocco), explaining local opportunities, key regional statistics/insights, local competitors, and potential local partnerships.
-3. Generate exactly 3 concrete, localized, and actionable next steps/actions for the entrepreneur to launch this business in "${location}" (and its region).
+3. Generate 3 Financial Plan Options (financialOptions) for different startup budgets in Morocco:
+   - Option 1: "Budget Minimal" (Lean / boot-strapped start in Morocco)
+   - Option 2: "Budget Recommandé" (Standard / balanced launch in Morocco)
+   - Option 3: "Budget Ambitieux" (Full launch / high-growth approach in Morocco)
+   Each option must have:
+     - "name": the option name (either "Budget Minimal", "Budget Recommandé", or "Budget Ambitieux")
+     - "startupCapital": estimate of startup capital needed in Moroccan Dirhams (MAD) (e.g., "25 000 MAD")
+     - "expenses": an array of 3 main initial expenses in French
+     - "revenueGoal": estimate of year 1 revenue goal in MAD (e.g., "120 000 MAD")
+     - "breakEven": estimated break-even period in months (e.g., "4 mois")
+   Also populate the "financialPlan" field with the values of Option 2 ("Budget Recommandé") by default.
+4. Generate a Marketing & Acquisition Strategy (marketingStrategy) to attract first customers in "${location}".
+5. Generate exactly 3 concrete, localized, and actionable next steps/actions for the entrepreneur to launch this business in "${location}" (and its region).
 
 IMPORTANT: All text values in the JSON output must be in French.
 
@@ -211,6 +220,48 @@ Return a JSON object with the following structure:
     "competitors": "...",
     "keyFigures": "...",
     "partnerships": "..."
+  },
+  "financialPlan": {
+    "startupCapital": "estimate in MAD, e.g. 60 000 MAD",
+    "expenses": [
+      "initial expense item 1",
+      "initial expense item 2",
+      "initial expense item 3"
+    ],
+    "revenueGoal": "annual goal in MAD, e.g. 180 000 MAD",
+    "breakEven": "break even period in months, e.g. 6 mois"
+  },
+  "financialOptions": [
+    {
+      "name": "Budget Minimal",
+      "startupCapital": "...",
+      "expenses": ["...", "...", "..."],
+      "revenueGoal": "...",
+      "breakEven": "..."
+    },
+    {
+      "name": "Budget Recommandé",
+      "startupCapital": "...",
+      "expenses": ["...", "...", "..."],
+      "revenueGoal": "...",
+      "breakEven": "..."
+    },
+    {
+      "name": "Budget Ambitieux",
+      "startupCapital": "...",
+      "expenses": ["...", "...", "..."],
+      "revenueGoal": "...",
+      "breakEven": "..."
+    }
+  ],
+  "marketingStrategy": {
+    "channels": [
+      "acquisition channel 1",
+      "acquisition channel 2",
+      "acquisition channel 3"
+    ],
+    "launchPlan": "short description of the launching approach",
+    "targetClientDescription": "short description of the ideal buyer persona"
   },
   "nextActions": [
     "Localized action 1 in French",
@@ -240,6 +291,60 @@ Return a JSON object with the following structure:
         competitors: "Souks traditionnels, vendeurs ambulants non certifiés, grande distribution locale.",
         keyFigures: `La région de ${location} présente de fortes opportunités économiques de croissance et d'innovation sectorielle.`,
         partnerships: `Chambre de Commerce de ${location}, coopératives féminines, associations de développement agricole locales.`
+      },
+      financialPlan: {
+        startupCapital: "60 000 MAD",
+        expenses: [
+          "Achat de stock initial et matières premières",
+          "Développement du site web / application",
+          "Campagnes de marketing et publicité locales"
+        ],
+        revenueGoal: "180 000 MAD / an",
+        breakEven: "6 mois"
+      },
+      financialOptions: [
+        {
+          name: "Budget Minimal",
+          startupCapital: "20 000 MAD",
+          expenses: [
+            "Stock de départ restreint",
+            "Publicité organique (sans budget)",
+            "Équipements de seconde main"
+          ],
+          revenueGoal: "80 000 MAD / an",
+          breakEven: "3 mois"
+        },
+        {
+          name: "Budget Recommandé",
+          startupCapital: "60 000 MAD",
+          expenses: [
+            "Achat de stock initial et matières premières",
+            "Développement du site web / application",
+            "Campagnes de marketing et publicité locales"
+          ],
+          revenueGoal: "180 000 MAD / an",
+          breakEven: "6 mois"
+        },
+        {
+          name: "Budget Ambitieux",
+          startupCapital: "150 000 MAD",
+          expenses: [
+            "Matériel de production premium neuf",
+            "Campagne marketing d'envergure nationale",
+            "Trésorerie et réserve de sécurité"
+          ],
+          revenueGoal: "400 000 MAD / an",
+          breakEven: "9 mois"
+        }
+      ],
+      marketingStrategy: {
+        channels: [
+          "Réseaux sociaux (Facebook, Instagram)",
+          "Bouche-à-oreille et recommandation locale",
+          "Partenariats avec des commerces de proximité"
+        ],
+        launchPlan: `Lancement d'une version de test auprès des résidents de ${location} pour valider l'offre, puis campagnes de communication digitale ciblées.`,
+        targetClientDescription: `Habitants de la région de ${location} qui privilégient le gain de temps et les services locaux de confiance.`
       },
       nextActions: [
         `Prendre contact avec les coopératives et partenaires locaux à ${location} pour négocier des contrats d'approvisionnement exclusifs.`,

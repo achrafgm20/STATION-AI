@@ -13,23 +13,25 @@ const STEP_MESSAGES: Record<number, string> = {
   1: "Sélectionnons le lieu d'implantation. Indiquez la ville marocaine ci-dessous pour charger les données économiques réelles. J'analyserai la population locale, la concurrence régionale et les opportunités pour calibrer votre business plan.",
   2: "J'ai métamorphosé votre pitch de départ en 4 piliers stratégiques essentiels pour structurer votre proposition de valeur : le Problème ciblé, votre Client cible, la Solution apportée, et l'Offre commerciale. Vous pouvez cliquer sur n'importe quelle carte pour en éditer les textes.",
   3: "Voici l'Architecture Stratégique complète : le Business Model Canvas (BMC) à gauche et l'Étude de Marché locale à droite. Le BMC détaille vos partenaires, canaux de distribution, coûts et revenus. Prenez le temps d'analyser cette structure.",
-  4: "Définissons votre avantage concurrentiel, c'est-à-dire votre facteur de différenciation unique face aux concurrents. J'ai généré des suggestions basées sur votre projet. Sélectionnez-les ou rédigez vos propres arguments.",
-  5: "Donnons un nom à votre marque ! Un bon nom de startup doit être court, percutant et mémorable. Sélectionnez l'une des propositions de marque générées par l'IA ou écrivez le nom de votre choix.",
-  6: "Faisons connaissance ! Renseignez vos coordonnées de contact. Ces informations permettent aux mentors humains de notre incubateur de concevoir votre dossier d'accompagnement physique et d'évaluer vos besoins de financement.",
-  7: "Lancement de la production ! Cliquez sur le bouton 'Déployer' pour que je commence à rédiger le code source (HTML/CSS) de votre landing page en temps réel. Vous pourrez suivre la console de code à gauche et tester le site interactif à droite !",
-  8: "Votre projet est officiellement incubé et votre site est en ligne ! Vous pouvez scanner le code QR pour le visiter depuis votre mobile ou télécharger le Rapport d'Incubation PDF complet pour vos dossiers d'investisseurs."
+  4: "Examinons les prévisions financières et la stratégie marketing recommandées pour votre projet ! Vous pouvez ajuster le budget initial, consulter les postes de dépenses et les objectifs de chiffre d'affaires. Modifiez également le plan de lancement et le profil du client idéal pour personnaliser l'ensemble.",
+  5: "Définissons votre avantage concurrentiel, c'est-à-dire votre facteur de différenciation unique face aux concurrents. J'ai généré des suggestions basées sur votre projet. Sélectionnez-les ou rédigez vos propres arguments.",
+  6: "Donnons un nom à votre marque ! Un bon nom de startup doit être court, percutant et mémorable. Sélectionnez l'une des propositions de marque générées par l'IA ou écrivez le nom de votre choix.",
+  7: "Faisons connaissance ! Renseignez vos coordonnées de contact. Ces informations permettent aux mentors humains de notre incubateur de concevoir votre dossier d'accompagnement physique et d'évaluer vos besoins de financement.",
+  8: "Lancement de la production ! Cliquez sur le bouton 'Déployer' pour que je commence à rédiger le code source (HTML/CSS) de votre landing page en temps réel. Vous pourrez suivre la console de code à gauche et tester le site interactif à droite !",
+  9: "Votre projet est officiellement incubé et votre site est en ligne ! Vous pouvez scanner le code QR pour le visiter depuis votre mobile ou télécharger le Rapport d'Incubation PDF complet pour vos dossiers d'investisseurs."
 };
 
 const STEP_POINTER_TEXTS: Record<number, string> = {
   0: "Écrivez votre prompt ou votre idée de projet ici !",
   1: "Saisissez votre ville marocaine ici !",
   2: "Cliquez ici pour personnaliser ce pilier de clarification !",
-  3: "Cliquez ici pour passer à l'analyse stratégique suivante !",
-  4: "Saisissez ou sélectionnez votre avantage concurrentiel unique !",
-  5: "Saisissez ou choisissez le nom de votre startup ici !",
-  6: "Remplissez vos coordonnées pour valider votre fiche de membre !",
-  7: "Cliquez ici pour générer le code source et lancer le déploiement !",
-  8: "Cliquez ici pour télécharger votre rapport d'incubation PDF complet !"
+  3: "Cliquez ici pour passer à l'étape suivante des détails financiers et marketing !",
+  4: "Modifiez ou ajustez les chiffres et canaux de commercialisation de votre projet !",
+  5: "Saisissez ou sélectionnez votre avantage concurrentiel unique !",
+  6: "Saisissez ou choisissez le nom de votre startup ici !",
+  7: "Remplissez vos coordonnées pour valider votre fiche de membre !",
+  8: "Cliquez ici pour générer le code source et lancer le déploiement !",
+  9: "Cliquez ici pour télécharger votre rapport d'incubation PDF complet !"
 };
 
 function findTargetElement(step: number, promptBuilderCompleted?: boolean): HTMLElement | null {
@@ -49,17 +51,19 @@ function findTargetElement(step: number, promptBuilderCompleted?: boolean): HTML
         return buttons.find(b => b.textContent?.includes('Suivant')) || null;
       }
     case 4:
-      return document.querySelector('input[placeholder*="ingré"]');
+      return document.querySelector('input[placeholder*="Budget"]') || document.querySelector('textarea[placeholder*="lancement"]');
     case 5:
-      return document.querySelector('input[placeholder*="nom de l\'entreprise"]') || document.querySelector('.flex-wrap button');
+      return document.querySelector('input[placeholder*="ingré"]');
     case 6:
-      return document.querySelector('input[placeholder*="Goumri"]');
+      return document.querySelector('input[placeholder*="nom de l\'entreprise"]') || document.querySelector('.flex-wrap button');
     case 7:
+      return document.querySelector('input[placeholder*="Goumri"]');
+    case 8:
       {
         const buttons = Array.from(document.querySelectorAll('button'));
         return buttons.find(b => b.textContent?.includes('Générer')) || null;
       }
-    case 8:
+    case 9:
       {
         const buttons = Array.from(document.querySelectorAll('button'));
         return buttons.find(b => b.textContent?.includes('Rapport')) || null;
