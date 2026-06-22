@@ -246,10 +246,10 @@ export default function WizardClient() {
         {/* Content area */}
         <div
           className={`flex-1 flex flex-col mx-auto w-full px-4 transition-all duration-500 relative z-10 ${
-            step === 3 || step === 7
+            step === 3 || step === 8
               ? 'max-w-[85rem]'
-              : step === 2
-              ? 'max-w-5xl'
+              : step === 2 || step === 4 || step === 7 || step === 9
+              ? 'max-w-4xl'
               : 'max-w-2xl'
           }`}
         >

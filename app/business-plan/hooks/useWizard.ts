@@ -300,9 +300,9 @@ export default function useWizard() {
     }
   }, [step, data.strategy]);
 
-  // Step 7 Live Code editor typing animation (previously step 8)
+  // Step 8 Live Code editor typing animation
   useEffect(() => {
-    if (step === 7 && data.landingPageCode && !isTypingCode && visibleCodeLength === 0) {
+    if (step === 8 && data.landingPageCode && !isTypingCode && visibleCodeLength === 0) {
       setIsTypingCode(true);
       const code = data.landingPageCode;
       let currentLength = 0;
@@ -320,15 +320,20 @@ export default function useWizard() {
     }
   }, [step, data.landingPageCode]);
 
+  // Reset typing progress when code changes
+  useEffect(() => {
+    setVisibleCodeLength(0);
+  }, [data.landingPageCode]);
+
   useEffect(() => {
     if (isTypingCode && codeEndRef.current) {
       codeEndRef.current.scrollTop = codeEndRef.current.scrollHeight;
     }
   }, [visibleCodeLength, isTypingCode]);
 
-  // Step 8 deployment simulator (previously step 9)
+  // Step 9 deployment simulator
   useEffect(() => {
-    if (step === 8 && data.landingPageCode && data.name && !data.deployedUrl && !isLoading) {
+    if (step === 9 && data.landingPageCode && data.name && !data.deployedUrl && !isLoading) {
       const runDeployment = async () => {
         setIsLoading(true);
         setTerminalLines([
@@ -437,7 +442,7 @@ export default function useWizard() {
   }, [step, data.landingPageCode, data.name, data.deployedUrl]);
 
   useEffect(() => {
-    if (step === 8 && data.deployedUrl) {
+    if (step === 9 && data.deployedUrl) {
       const logs = [
         `$ resolving server assets... done`,
         `$ bundling tailwind config... done`,
