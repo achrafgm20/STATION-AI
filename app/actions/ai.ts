@@ -376,6 +376,57 @@ async function searchUnsplashPhotos(query: string, perPage: number = 8): Promise
   return [];
 }
 
+async function searchPexelsPhotos(query: string, perPage: number = 8): Promise<string[]> {
+  const apiKey = process.env.API_PEXELS;
+  if (!apiKey || apiKey === 'your_pexels_api_key_here') {
+    return [];
+  }
+  try {
+    const url = `https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=${perPage}`;
+    const response = await fetch(url, {
+      headers: {
+        'Authorization': apiKey
+      }
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (data.photos && data.photos.length > 0) {
+        return data.photos.map((item: any) => item.src.large);
+      }
+    } else {
+      console.warn(`Pexels API error status: ${response.status}`);
+    }
+  } catch (error) {
+    console.error(`Failed to search Pexels for query "${query}":`, error);
+  }
+  return [];
+}
+
+async function searchPhotos(query: string, perPage: number = 8): Promise<string[]> {
+  // 1. Try Pexels first if API key is provided
+  if (process.env.API_PEXELS && process.env.API_PEXELS !== 'your_pexels_api_key_here') {
+    const pexelsResults = await searchPexelsPhotos(query, perPage);
+    if (pexelsResults.length > 0) {
+      console.log(`Pexels search succeeded for query "${query}": found ${pexelsResults.length} photos.`);
+      return pexelsResults;
+    }
+  }
+
+  // 2. Fall back to Unsplash napi search
+  console.log(`Using Unsplash fallback search for query "${query}"`);
+  return searchUnsplashPhotos(query, perPage);
+}
+
+function formatImageUrl(idOrUrl: string, width: number): string {
+  if (!idOrUrl) return '';
+  if (idOrUrl.startsWith('http://') || idOrUrl.startsWith('https://')) {
+    return idOrUrl;
+  }
+  // Assume it's an Unsplash photo ID
+  return `https://images.unsplash.com/${idOrUrl}?auto=format&fit=crop&w=${width}&q=80`;
+}
+
+
 const fallbackPhotos: Record<string, string[]> = {
   saas: ['photo-1518770660439-4636190af475', 'photo-1551288049-bebda4e38f71', 'photo-1460925895917-afdab827c52f', 'photo-1556761175-5973dc0f32e7'],
   service: ['photo-1581578731548-c64695cc6952', 'photo-1621905251189-08b45d6a269e', 'photo-1504307651254-35680f356dfd', 'photo-1605647540924-852290f6b0d5'],
@@ -474,9 +525,9 @@ JSON keys to generate:
     const contentObj = await fetchGroq([{ role: 'user', content: prompt }], 'llama-3.3-70b-versatile', { type: 'json_object' }, 3072);
     const parsed = JSON.parse(contentObj);
 
-    // Dynamic search for Unsplash photos
+    // Dynamic search for photos (tries Pexels, falls back to Unsplash)
     const searchQuery = parsed.unsplash_search_query || idea;
-    const searchResults = await searchUnsplashPhotos(searchQuery, 8);
+    const searchResults = await searchPhotos(searchQuery, 8);
     const fallbacks = fallbackPhotos[category] || fallbackPhotos.service;
 
     const heroId = searchResults[0] || fallbacks[0];
@@ -546,10 +597,10 @@ JSON keys to generate:
       location,
       whatsapp_url: whatsappUrl,
       phone: cleanPhone,
-      hero_image_url: `https://images.unsplash.com/${heroId}?auto=format&fit=crop&w=1200&q=80`,
-      gallery_image_1: `https://images.unsplash.com/${g1Id}?auto=format&fit=crop&w=600&q=80`,
-      gallery_image_2: `https://images.unsplash.com/${g2Id}?auto=format&fit=crop&w=600&q=80`,
-      gallery_image_3: `https://images.unsplash.com/${g3Id}?auto=format&fit=crop&w=600&q=80`,
+      hero_image_url: formatImageUrl(heroId, 1200),
+      gallery_image_1: formatImageUrl(g1Id, 600),
+      gallery_image_2: formatImageUrl(g2Id, 600),
+      gallery_image_3: formatImageUrl(g3Id, 600),
       testimonial_1_avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80",
       testimonial_2_avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80",
       testimonial_3_avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80",

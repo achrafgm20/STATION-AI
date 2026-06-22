@@ -23,12 +23,22 @@ export default function PrintableReport({ data, previewMode = false }: Printable
     }
   }, [data.deployedUrl]);
 
+  const brandingHeader = (
+    <div className="absolute top-6 right-6 sm:right-8 flex items-center gap-1.5 text-xs select-none pointer-events-none">
+      <img src="/logo.png" alt="Incubateur Logo" className="h-6 w-auto object-contain" />
+      <span className="font-sans text-[10px] font-semibold text-gray-900">L'Incubateur Express</span>
+      <span className="text-orange-500 font-mono text-[9px] lowercase">x</span>
+      <img src="/Orange_logo.svg" alt="Orange Logo" className="h-4.5 w-auto rounded-[2px]" />
+    </div>
+  );
+
   return (
     <div className={`${previewMode ? 'block' : 'hidden print:block'} bg-white text-black p-4 md:p-8 font-sans min-h-screen`}>
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* PAGE 1: COVER & CONTACT PROFILE */}
         <div className="flex flex-col justify-between print:min-h-[260mm] min-h-0 border-4 border-orange-500 p-6 sm:p-12 relative rounded-2xl">
+          {brandingHeader}
           <div className="space-y-10">
             {/* Logo and Header */}
             <div className="text-center space-y-6 pt-8">
@@ -117,6 +127,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 2: BUSINESS MODEL CANVAS */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -219,6 +230,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 3: LOCAL MARKET STUDY */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -257,6 +269,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 4: FINANCIAL PLAN */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -307,6 +320,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 5: MARKETING & ACQUISITION STRATEGY */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -350,6 +364,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 6: BUSINESS CONCEPT & ROADMAP */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">

@@ -70,7 +70,9 @@ export default function WizardClient() {
         !data.userProfile?.whatsapp?.trim() ||
         !data.userProfile?.status ||
         !data.userProfile?.referral)) ||
-    (step === 8 && !data.landingPageCode);
+    (step === 8 && (!data.landingPageCode || isTypingCode)) ||
+    (step === 9 && !terminalComplete);
+
 
   const renderStepIndicator = () => {
     return (
@@ -285,7 +287,7 @@ export default function WizardClient() {
                     </svg>
                   </div>
                   <span>
-                    {step === 8 ? 'Envoyer par e-mail & Terminer' : step === 7 ? 'Déployer' : 'Suivant'}
+                    {step === 9 ? 'Envoyer par e-mail & Terminer' : step === 8 ? 'Mettre en ligne' : step === 7 ? 'Déployer' : 'Suivant'}
                   </span>
                 </>
               )}
