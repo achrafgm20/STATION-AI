@@ -50,6 +50,24 @@ export type WizardData = {
       keyFigures: string;
       partnerships: string;
     };
+    financialPlan: {
+      startupCapital: string;
+      expenses: string[];
+      revenueGoal: string;
+      breakEven: string;
+    };
+    financialOptions?: {
+      name: string;
+      startupCapital: string;
+      expenses: string[];
+      revenueGoal: string;
+      breakEven: string;
+    }[];
+    marketingStrategy: {
+      channels: string[];
+      launchPlan: string;
+      targetClientDescription: string;
+    };
     nextActions?: string[];
   } | null;
   landingPageCode?: string;

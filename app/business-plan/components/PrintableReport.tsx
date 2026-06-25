@@ -23,12 +23,22 @@ export default function PrintableReport({ data, previewMode = false }: Printable
     }
   }, [data.deployedUrl]);
 
+  const brandingHeader = (
+    <div className="absolute top-6 right-6 sm:right-8 flex items-center gap-1.5 text-xs select-none pointer-events-none">
+      <img src="/logo.png" alt="Incubateur Logo" className="h-6 w-auto object-contain" />
+      <span className="font-sans text-[10px] font-semibold text-gray-900">L'Incubateur Express</span>
+      <span className="text-orange-500 font-mono text-[9px] lowercase">x</span>
+      <img src="/Orange_logo.svg" alt="Orange Logo" className="h-4.5 w-auto rounded-[2px]" />
+    </div>
+  );
+
   return (
     <div className={`${previewMode ? 'block' : 'hidden print:block'} bg-white text-black p-4 md:p-8 font-sans min-h-screen`}>
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* PAGE 1: COVER & CONTACT PROFILE */}
         <div className="flex flex-col justify-between print:min-h-[260mm] min-h-0 border-4 border-orange-500 p-6 sm:p-12 relative rounded-2xl">
+          {brandingHeader}
           <div className="space-y-10">
             {/* Logo and Header */}
             <div className="text-center space-y-6 pt-8">
@@ -117,6 +127,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 2: BUSINESS MODEL CANVAS */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -219,6 +230,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
         {/* PAGE 3: LOCAL MARKET STUDY */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
@@ -255,12 +267,108 @@ export default function PrintableReport({ data, previewMode = false }: Printable
           </div>
         </div>
 
-        {/* PAGE 4: BUSINESS CONCEPT & ROADMAP */}
+        {/* PAGE 4: FINANCIAL PLAN */}
         <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
           <div className="space-y-6">
             <div className="border-b-2 border-orange-500 pb-3 text-left">
               <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
-                4. Concept Business & Plan d'Action
+                4. Plan Financier & Budget
+              </h2>
+              <p className="text-xs text-gray-500 mt-1">Prévisions financières, investissement et objectifs de rentabilité</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-left">
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-2 col-span-1">
+                <span className="text-2xl">💰</span>
+                <h3 className="font-bold text-gray-500 uppercase tracking-wide text-xs">Capital de Départ Estimé</h3>
+                <p className="text-2xl font-black text-orange-600">{data.strategy?.financialPlan?.startupCapital || '50 000 MAD'}</p>
+              </div>
+
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-2 col-span-1">
+                <span className="text-2xl">📈</span>
+                <h3 className="font-bold text-gray-500 uppercase tracking-wide text-xs">Chiffre d'Affaires Visé (An 1)</h3>
+                <p className="text-2xl font-black text-gray-900">{data.strategy?.financialPlan?.revenueGoal || '150 000 MAD'}</p>
+              </div>
+
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-2 col-span-1">
+                <span className="text-2xl">⏳</span>
+                <h3 className="font-bold text-gray-500 uppercase tracking-wide text-xs">Délai de Rentabilité</h3>
+                <p className="text-2xl font-black text-gray-900">{data.strategy?.financialPlan?.breakEven || '6 mois'}</p>
+              </div>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-4 text-left text-sm">
+              <h3 className="font-bold text-orange-600 uppercase tracking-wide text-xs border-b border-gray-200 pb-1.5 flex items-center gap-2">
+                <span>🛠️</span> Principaux Postes de Dépenses Initiales
+              </h3>
+              <ul className="space-y-2.5 text-gray-800 list-none pl-0">
+                {data.strategy?.financialPlan?.expenses?.map((expense, idx) => (
+                  <li key={idx} className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />
+                    <span className="text-gray-700 font-medium">{expense}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="text-center text-xs text-gray-400 mt-auto border-t border-gray-150 pt-4">
+            Rapport Confidentiel — {data.name} — Page 4
+          </div>
+        </div>
+
+        {/* PAGE 5: MARKETING & ACQUISITION STRATEGY */}
+        <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
+          <div className="space-y-6">
+            <div className="border-b-2 border-orange-500 pb-3 text-left">
+              <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
+                5. Stratégie Marketing & Acquisition
+              </h2>
+              <p className="text-xs text-gray-500 mt-1">Canaux d'acquisition et plan de commercialisation pour attirer les clients</p>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-4 text-left text-sm">
+              <h3 className="font-bold text-orange-600 uppercase tracking-wide text-xs border-b border-gray-200 pb-1.5 flex items-center gap-2">
+                <span>🎯</span> Profil de la Clientèle Cible
+              </h3>
+              <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{data.strategy?.marketingStrategy?.targetClientDescription}</p>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-4 text-left text-sm">
+              <h3 className="font-bold text-orange-600 uppercase tracking-wide text-xs border-b border-gray-200 pb-1.5 flex items-center gap-2">
+                <span>📣</span> Canaux d'Acquisition Recommandés
+              </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {data.strategy?.marketingStrategy?.channels?.map((channel, idx) => (
+                  <div key={idx} className="bg-white border border-gray-150 p-3.5 rounded-xl text-center shadow-sm font-semibold text-gray-800 text-xs">
+                    {channel}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-4 text-left text-sm">
+              <h3 className="font-bold text-orange-600 uppercase tracking-wide text-xs border-b border-gray-200 pb-1.5 flex items-center gap-2">
+                <span>🚀</span> Plan de Lancement Opérationnel
+              </h3>
+              <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">{data.strategy?.marketingStrategy?.launchPlan}</p>
+            </div>
+          </div>
+
+          <div className="text-center text-xs text-gray-400 mt-auto border-t border-gray-150 pt-4">
+            Rapport Confidentiel — {data.name} — Page 5
+          </div>
+        </div>
+
+        {/* PAGE 6: BUSINESS CONCEPT & ROADMAP */}
+        <div style={{ pageBreakBefore: 'always' }} className="flex flex-col justify-between print:min-h-[260mm] min-h-0 p-8 relative">
+          {brandingHeader}
+          <div className="space-y-6">
+            <div className="border-b-2 border-orange-500 pb-3 text-left">
+              <h2 className="text-2xl font-extrabold text-gray-950 uppercase tracking-wider">
+                6. Concept Business & Plan d'Action
               </h2>
               <p className="text-xs text-gray-500 mt-1">L'exécution de la vision et les 3 prochaines étapes clés</p>
             </div>
@@ -343,7 +451,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
           </div>
 
           <div className="text-center text-xs text-gray-400 mt-auto border-t border-gray-150 pt-4">
-            Fin du Rapport — Studio Entrepreneur — Page 4
+            Fin du Rapport — Studio Entrepreneur — Page 6
           </div>
         </div>
 

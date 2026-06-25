@@ -23,6 +23,8 @@ export default function Step9LiveCoding({
   codeEndRef,
 }: Step9LiveCodingProps) {
   const urlSlug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const visibleCode = landingPageCode ? landingPageCode.slice(0, visibleCodeLength) : '';
+  const linesCount = visibleCode.split('\n').length;
 
   return (
     <div className="w-full">
@@ -142,19 +144,19 @@ export default function Step9LiveCoding({
               <div className="w-12" />
             </div>
             {/* Code Editor Area */}
-            <div className="flex-1 flex overflow-hidden">
+            <div 
+              ref={codeEndRef as any}
+              className="flex-1 flex overflow-y-auto p-4 text-xs font-mono select-text bg-zinc-950"
+            >
               {/* Line numbers */}
-              <div className="bg-zinc-950 border-r border-white/5 py-4 px-3 text-right text-xs font-mono text-white/20 select-none hidden sm:block">
-                {Array.from({ length: 25 }).map((_, i) => (
+              <div className="border-r border-white/5 pr-3 mr-3 text-right text-white/20 select-none hidden sm:block">
+                {Array.from({ length: Math.max(25, linesCount) }).map((_, i) => (
                   <div key={i}>{i + 1}</div>
                 ))}
               </div>
               {/* Preformatted text */}
-              <pre
-                ref={codeEndRef}
-                className="flex-1 overflow-y-auto p-4 text-xs font-mono text-amber-500/80 whitespace-pre-wrap text-left select-text"
-              >
-                <code>{landingPageCode.slice(0, visibleCodeLength)}</code>
+              <pre className="flex-1 text-amber-500/80 whitespace-pre-wrap text-left">
+                <code>{visibleCode}</code>
               </pre>
             </div>
           </div>

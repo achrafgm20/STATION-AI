@@ -15,8 +15,11 @@
   --color-bg-neutral: #0D0D0D;
   --color-border-light: rgba(255, 255, 255, 0.08);
   
-  --font-sans: var(--font-geist-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-lora), "Georgia", serif;
+  --font-geist-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: "Geist Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  --font-lora: "Lora", "Georgia", serif;
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-lora);
 
   --animate-float-slow: float-slow 15s ease-in-out infinite;
   --animate-float-medium: float-medium 12s ease-in-out infinite;

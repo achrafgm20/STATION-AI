@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Mic, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { transcribeAudio } from '../actions/ai';
-import OnboardingAssistant from '../business-plan/components/OnboardingAssistant';
+import MentorVideoHelper from '../business-plan/components/MentorVideoHelper';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -165,6 +165,16 @@ export default function Hero() {
               className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
               placeholder="Décrivez votre idée de projet ici..."
               required
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('expand-mentor-video'));
+                }
+              }}
+              onFocus={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('expand-mentor-video'));
+                }
+              }}
             />
 
             {/* Actions Row */}
@@ -262,7 +272,7 @@ export default function Hero() {
           </div>
         </motion.div> */}
       </motion.div>
-      <OnboardingAssistant step={0} />
+      <MentorVideoHelper step={0} />
     </section>
   );
 }

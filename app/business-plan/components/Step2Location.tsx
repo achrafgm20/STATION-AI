@@ -9,6 +9,7 @@ type Step2LocationProps = {
   onNext: () => void;
   visibleCitiesCount: number;
   onIncrementCities: () => void;
+  onInputInteraction?: () => void;
 };
 
 export default function Step2Location({
@@ -17,6 +18,7 @@ export default function Step2Location({
   onNext,
   visibleCitiesCount,
   onIncrementCities,
+  onInputInteraction,
 }: Step2LocationProps) {
   return (
     <div className="w-full max-w-md mx-auto">
@@ -38,6 +40,8 @@ export default function Step2Location({
           placeholder="Ex : Agadir, Maroc"
           className="w-full h-14 px-6 rounded-full border border-white/10 bg-white/5 text-white text-base shadow-sm focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 placeholder-white/20 transition-all duration-300"
           onKeyDown={(e) => e.key === 'Enter' && onNext()}
+          onMouseEnter={onInputInteraction}
+          onFocus={onInputInteraction}
           autoFocus
         />
       </div>

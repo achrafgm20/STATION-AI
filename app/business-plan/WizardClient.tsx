@@ -9,13 +9,14 @@ import useWizard from './hooks/useWizard';
 import Step2Location from './components/Step2Location';
 import Step3Clarification from './components/Step3Clarification';
 import Step4Strategy from './components/Step4Strategy';
+import Step5ProjectDetails from './components/Step5ProjectDetails';
 import Step5UniquePoints from './components/Step5UniquePoints';
 import Step6Name from './components/Step6Name';
 import Step8UserProfile from './components/Step8UserProfile';
 import Step9LiveCoding from './components/Step9LiveCoding';
 import Step10MiseEnLigne from './components/Step10MiseEnLigne';
 import PrintableReport from './components/PrintableReport';
-import OnboardingAssistant from './components/OnboardingAssistant';
+import MentorVideoHelper from './components/MentorVideoHelper';
 
 export default function WizardClient() {
   const {
@@ -47,6 +48,8 @@ export default function WizardClient() {
     removeUniquePoint,
     updateClarification,
     updateUserProfile,
+    updateFinancialPlan,
+    updateMarketingStrategy,
     setEditingBlock,
   } = useWizard();
 
@@ -60,19 +63,21 @@ export default function WizardClient() {
   const isNextDisabled =
     isLoading ||
     (step === 1 && !data.location.trim()) ||
-    (step === 5 && !data.name.trim()) ||
-    (step === 6 &&
+    (step === 6 && !data.name.trim()) ||
+    (step === 7 &&
       (!data.userProfile?.fullName?.trim() ||
         !data.userProfile?.email?.trim() ||
         !data.userProfile?.whatsapp?.trim() ||
         !data.userProfile?.status ||
         !data.userProfile?.referral)) ||
-    (step === 7 && !data.landingPageCode);
+    (step === 8 && (!data.landingPageCode || isTypingCode)) ||
+    (step === 9 && !terminalComplete);
+
 
   const renderStepIndicator = () => {
     return (
       <div className="flex justify-center gap-2 mb-8">
-        {[1, 2, 3, 4, 5, 6, 7, 8].map((s) => (
+        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((s) => (
           <div
             key={s}
             className={`h-1.5 rounded-full transition-all duration-300 ${
@@ -98,6 +103,11 @@ export default function WizardClient() {
             onNext={handleNext}
             visibleCitiesCount={visibleCitiesCount}
             onIncrementCities={incrementCitiesCount}
+            onInputInteraction={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('expand-mentor-video'));
+              }
+            }}
           />
         );
       case 2:
@@ -121,6 +131,14 @@ export default function WizardClient() {
         );
       case 4:
         return (
+          <Step5ProjectDetails
+            strategy={data.strategy}
+            onUpdateFinancialPlan={updateFinancialPlan}
+            onUpdateMarketingStrategy={updateMarketingStrategy}
+          />
+        );
+      case 5:
+        return (
           <Step5UniquePoints
             uniquePoints={data.uniquePoints}
             onAddUniquePoint={addUniquePoint}
@@ -130,7 +148,7 @@ export default function WizardClient() {
             isLoading={isLoading}
           />
         );
-      case 5:
+      case 6:
         return (
           <Step6Name
             name={data.name}
@@ -140,14 +158,14 @@ export default function WizardClient() {
             isLoading={isLoading}
           />
         );
-      case 6:
+      case 7:
         return (
           <Step8UserProfile
             userProfile={data.userProfile}
             onUpdateProfile={updateUserProfile}
           />
         );
-      case 7:
+      case 8:
         return (
           <Step9LiveCoding
             landingPageCode={data.landingPageCode}
@@ -159,7 +177,7 @@ export default function WizardClient() {
             codeEndRef={codeEndRef}
           />
         );
-      case 8:
+      case 9:
         return (
           <Step10MiseEnLigne
             terminalLines={terminalLines}
@@ -235,10 +253,10 @@ export default function WizardClient() {
         {/* Content area */}
         <div
           className={`flex-1 flex flex-col mx-auto w-full px-4 transition-all duration-500 relative z-10 ${
-            step === 3 || step === 7
+            step === 3 || step === 8
               ? 'max-w-[85rem]'
-              : step === 2
-              ? 'max-w-5xl'
+              : step === 2 || step === 4 || step === 7 || step === 9
+              ? 'max-w-4xl'
               : 'max-w-2xl'
           }`}
         >
@@ -274,7 +292,7 @@ export default function WizardClient() {
                     </svg>
                   </div>
                   <span>
-                    {step === 8 ? 'Envoyer par e-mail & Terminer' : step === 7 ? 'Déployer' : 'Suivant'}
+                    {step === 9 ? 'Envoyer par e-mail & Terminer' : step === 8 ? 'Mettre en ligne' : step === 7 ? 'Déployer' : 'Suivant'}
                   </span>
                 </>
               )}
@@ -298,9 +316,9 @@ export default function WizardClient() {
  
       {/* Hidden printable report layout */}
       <PrintableReport data={data} />
- 
-      {/* Onboarding Assistant Mentor Avatar */}
-      <OnboardingAssistant step={step} />
+
+      {/* Floating Mentor Video Guide */}
+      <MentorVideoHelper step={step} />
  
       {/* Completion Modal */}
       {showCompletionPopup && (
