@@ -16,7 +16,7 @@ import Step8UserProfile from './components/Step8UserProfile';
 import Step9LiveCoding from './components/Step9LiveCoding';
 import Step10MiseEnLigne from './components/Step10MiseEnLigne';
 import PrintableReport from './components/PrintableReport';
-import OnboardingAssistant from './components/OnboardingAssistant';
+import MentorVideoHelper from './components/MentorVideoHelper';
 
 export default function WizardClient() {
   const {
@@ -103,6 +103,11 @@ export default function WizardClient() {
             onNext={handleNext}
             visibleCitiesCount={visibleCitiesCount}
             onIncrementCities={incrementCitiesCount}
+            onInputInteraction={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('expand-mentor-video'));
+              }
+            }}
           />
         );
       case 2:
@@ -311,9 +316,9 @@ export default function WizardClient() {
  
       {/* Hidden printable report layout */}
       <PrintableReport data={data} />
- 
-      {/* Onboarding Assistant Mentor Avatar */}
-      <OnboardingAssistant step={step} />
+
+      {/* Floating Mentor Video Guide */}
+      <MentorVideoHelper step={step} />
  
       {/* Completion Modal */}
       {showCompletionPopup && (

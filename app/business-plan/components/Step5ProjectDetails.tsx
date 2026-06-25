@@ -476,21 +476,21 @@ export default function Step5ProjectDetails({
           </div>
         </div>
 
-        {/* CARD 2: MARKETING & ACQUISITION (Purple Accent) */}
-        <div className="group relative bg-zinc-950/40 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-500 hover:border-purple-500/30">
+        {/* CARD 2: MARKETING & ACQUISITION (Orange Accent) */}
+        <div className="group relative bg-zinc-950/40 border border-white/10 rounded-3xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl transition-all duration-500 hover:border-primary-orange/30">
           {/* Accent glow on hover */}
-          <div className="absolute -top-12 -right-12 w-36 h-36 bg-purple-500/5 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="absolute -top-12 -right-12 w-36 h-36 bg-primary-orange/5 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
           
           <div className="relative z-10 space-y-6">
             {/* Header */}
             <div>
               <h3 className="text-lg font-bold text-white flex items-center gap-2.5 font-sans">
-                <span className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
+                <span className="p-2 rounded-xl bg-primary-orange/10 border border-primary-orange/20 text-primary-orange">
                   <Megaphone className="w-5 h-5" />
                 </span>
                 <span>Stratégie d'Acquisition</span>
               </h3>
-              <div className="h-[1px] bg-gradient-to-r from-purple-500/30 via-white/5 to-transparent mt-4" />
+              <div className="h-[1px] bg-gradient-to-r from-primary-orange/30 via-white/5 to-transparent mt-4" />
             </div>
 
             <div className="space-y-5">
@@ -502,14 +502,14 @@ export default function Step5ProjectDetails({
                 <div className="grid grid-cols-1 gap-2.5">
                   {marketing.channels.map((channel, idx) => (
                     <div key={`channel-${idx}`} className="relative flex items-center">
-                      <div className="absolute left-4 w-2 h-2 rounded-full bg-purple-500/60 pointer-events-none" />
+                      <div className="absolute left-4 w-2 h-2 rounded-full bg-primary-orange/60 pointer-events-none" />
                       <input
                         type="text"
                         id={`channel-input-${idx}`}
                         value={channel}
                         onChange={(e) => handleChannelChange(idx, e.target.value)}
                         placeholder={`Canal ${idx + 1}`}
-                        className="w-full h-11 pl-9 pr-4 rounded-xl border border-white/5 bg-white/[0.02] text-xs text-gray-200 focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/60 transition-all duration-300 hover:bg-white/[0.04]"
+                        className="w-full h-11 pl-9 pr-4 rounded-xl border border-white/5 bg-white/[0.02] text-xs text-gray-200 focus:outline-none focus:border-primary-orange/60 focus:ring-1 focus:ring-primary-orange/60 transition-all duration-300 hover:bg-white/[0.04]"
                       />
                     </div>
                   ))}
@@ -535,7 +535,7 @@ export default function Step5ProjectDetails({
                           onClick={() => handleToggleSocial(platform.name)}
                           className={`relative flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all duration-300 cursor-pointer ${
                             selected
-                              ? 'bg-purple-500/10 text-white'
+                              ? 'bg-primary-orange/10 text-white'
                               : 'border-white/10 bg-white/[0.02] text-gray-400 hover:border-white/20 hover:bg-white/[0.04]'
                           }`}
                           style={{
@@ -557,7 +557,7 @@ export default function Step5ProjectDetails({
               {/* Launch Plan */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-gray-300 uppercase tracking-wider block flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5 text-purple-400" />
+                  <Briefcase className="w-3.5 h-3.5 text-primary-orange" />
                   <span>Plan de lancement</span>
                 </label>
                 <textarea
@@ -566,14 +566,14 @@ export default function Step5ProjectDetails({
                   onChange={(e) => onUpdateMarketingStrategy({ launchPlan: e.target.value })}
                   placeholder="Décrivez comment vous allez lancer votre projet..."
                   rows={3}
-                  className="w-full p-4 rounded-xl border border-white/10 bg-white/5 text-white text-xs focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/60 focus:shadow-[0_0_15px_rgba(168,85,247,0.06)] transition-all duration-300 resize-none leading-relaxed"
+                  className="w-full p-4 rounded-xl border border-white/10 bg-white/5 text-white text-xs focus:outline-none focus:border-primary-orange/60 focus:ring-1 focus:ring-primary-orange/60 focus:shadow-[0_0_15px_rgba(255,121,0,0.06)] transition-all duration-300 resize-none leading-relaxed"
                 />
               </div>
 
               {/* Ideal Customer Profile */}
               <div className="space-y-2">
                 <label className="text-xs font-bold text-gray-300 uppercase tracking-wider block flex items-center gap-1.5">
-                  <Users className="w-3.5 h-3.5 text-purple-400" />
+                  <Users className="w-3.5 h-3.5 text-primary-orange" />
                   <span>Profil du client idéal</span>
                 </label>
                 <textarea
@@ -582,7 +582,7 @@ export default function Step5ProjectDetails({
                   onChange={(e) => onUpdateMarketingStrategy({ targetClientDescription: e.target.value })}
                   placeholder="Décrivez votre client type (besoins, comportements)..."
                   rows={2}
-                  className="w-full p-4 rounded-xl border border-white/10 bg-white/5 text-white text-xs focus:outline-none focus:border-purple-500/60 focus:ring-1 focus:ring-purple-500/60 focus:shadow-[0_0_15px_rgba(168,85,247,0.06)] transition-all duration-300 resize-none leading-relaxed"
+                  className="w-full p-4 rounded-xl border border-white/10 bg-white/5 text-white text-xs focus:outline-none focus:border-primary-orange/60 focus:ring-1 focus:ring-primary-orange/60 focus:shadow-[0_0_15px_rgba(255,121,0,0.06)] transition-all duration-300 resize-none leading-relaxed"
                 />
               </div>
             </div>
