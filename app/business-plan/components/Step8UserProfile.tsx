@@ -2,6 +2,7 @@
 
 import { User, Mail, Phone, Sparkles, Check } from 'lucide-react';
 import { WizardData } from '../types';
+import { isValidMoroccanPhone } from '../constants';
 
 type Step8UserProfileProps = {
   userProfile: WizardData['userProfile'];
@@ -112,9 +113,18 @@ export default function Step8UserProfile({
                   value={profile.whatsapp}
                   onChange={(e) => onUpdateProfile({ whatsapp: e.target.value })}
                   placeholder="Ex : +212 612 345678"
-                  className="w-full h-12 pl-10 pr-4 rounded-xl border border-white/10 bg-white/5 text-white text-sm focus:outline-none focus:border-primary-orange/60 focus:ring-1 focus:ring-primary-orange/60 focus:shadow-[0_0_15px_rgba(255,121,0,0.08)] transition-all duration-300 font-medium"
+                  className={`w-full h-12 pl-10 pr-4 rounded-xl border bg-white/5 text-white text-sm focus:outline-none focus:ring-1 transition-all duration-300 font-medium ${
+                    profile.whatsapp && !isValidMoroccanPhone(profile.whatsapp)
+                      ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/50'
+                      : 'border-white/10 focus:border-primary-orange/60 focus:ring-primary-orange/60 focus:shadow-[0_0_15px_rgba(255,121,0,0.08)]'
+                  }`}
                 />
               </div>
+              {profile.whatsapp && !isValidMoroccanPhone(profile.whatsapp) && (
+                <p className="text-xs text-red-500 mt-1 font-medium">
+                  Veuillez entrer un numéro de téléphone marocain valide (Ex : 0612345678 ou +212 612345678).
+                </p>
+              )}
             </div>
           </div>
 

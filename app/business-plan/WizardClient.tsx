@@ -17,6 +17,7 @@ import Step9LiveCoding from './components/Step9LiveCoding';
 import Step10MiseEnLigne from './components/Step10MiseEnLigne';
 import PrintableReport from './components/PrintableReport';
 import MentorVideoHelper from './components/MentorVideoHelper';
+import { isValidMoroccanPhone } from './constants';
 
 export default function WizardClient() {
   const {
@@ -68,6 +69,7 @@ export default function WizardClient() {
       (!data.userProfile?.fullName?.trim() ||
         !data.userProfile?.email?.trim() ||
         !data.userProfile?.whatsapp?.trim() ||
+        !isValidMoroccanPhone(data.userProfile.whatsapp) ||
         !data.userProfile?.status ||
         !data.userProfile?.referral)) ||
     (step === 8 && (!data.landingPageCode || isTypingCode)) ||

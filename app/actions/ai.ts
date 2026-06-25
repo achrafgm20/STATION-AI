@@ -440,6 +440,45 @@ const fallbackPhotos: Record<string, string[]> = {
   auto: ['photo-1517524006129-4a3a3e66533d', 'photo-1486006920555-c77dce18193b', 'photo-1617886903355-9354be5165c2', 'photo-1619642751034-765dfdf7c58e'],
 };
 
+function getPhoneParts(phoneInput: string) {
+  if (!phoneInput) {
+    return { local: '', full: '' };
+  }
+  // Remove all non-digit characters
+  const digits = phoneInput.replace(/\D/g, '');
+  
+  let localPart = '';
+  let fullPart = '';
+  
+  if (digits.startsWith('212') && digits.length === 12) {
+    localPart = digits.substring(3);
+    fullPart = digits;
+  } else if ((digits.startsWith('06') || digits.startsWith('07')) && digits.length === 10) {
+    localPart = digits.substring(1);
+    fullPart = '212' + localPart;
+  } else if ((digits.startsWith('6') || digits.startsWith('7')) && digits.length === 9) {
+    localPart = digits;
+    fullPart = '212' + localPart;
+  } else {
+    // Fallback if not matching standard Moroccan formats
+    localPart = digits;
+    fullPart = digits;
+  }
+  
+  // Format local part with spaces (e.g. 6 12 34 56 78)
+  let formattedLocal = '';
+  if (localPart.length === 9) {
+    formattedLocal = `${localPart[0]} ${localPart.substring(1, 3)} ${localPart.substring(3, 5)} ${localPart.substring(5, 7)} ${localPart.substring(7, 9)}`;
+  } else {
+    formattedLocal = localPart;
+  }
+  
+  return {
+    local: formattedLocal,
+    full: fullPart
+  };
+}
+
 export async function generateLandingPageCode(
   idea: string,
   location: string,
@@ -451,8 +490,9 @@ export async function generateLandingPageCode(
   uniquePoints: string[],
   phone: string = ''
 ) {
-  const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
-  const whatsappUrl = cleanPhone ? `https://wa.me/${cleanPhone}` : '#';
+  const phoneParts = getPhoneParts(phone);
+  const cleanPhone = phoneParts.local;
+  const whatsappUrl = phoneParts.full ? `https://wa.me/${phoneParts.full}` : '#';
   const category = getCategoryPreset(idea, name);
   const preset = presets[category] || presets.service;
 
