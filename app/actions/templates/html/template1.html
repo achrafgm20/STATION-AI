@@ -7,7 +7,7 @@
     <title>{{name}} - {{location}}</title>
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23043773'/%3E%3Cpath d='M17 20h30v24H17z' fill='%23fff'/%3E%3Cpath d='M23 26h18v4H23zm0 8h14v4H23z' fill='%234A90E2'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='{{color_900}}'/%3E%3Cpath d='M17 20h30v24H17z' fill='%23fff'/%3E%3Cpath d='M23 26h18v4H23zm0 8h14v4H23z' fill='{{color_500}}'/%3E%3C/svg%3E"
     />
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -26,10 +26,10 @@
             },
             colors: {
               brand: {
-                navy: "#043873",
-                blue: "#4F9CF9",
-                pale: "#C4DEFD",
-                yellow: "#FFE492",
+                navy: "{{color_900}}",
+                blue: "{{color_500}}",
+                pale: "{{color_100}}",
+                yellow: "{{accent_500}}",
                 text: "#212529",
                 muted: "#4F5663",
               },
