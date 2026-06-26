@@ -9,25 +9,38 @@ interface MentorVideoHelperProps {
 }
 
 export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
-  const [isExpanded, setIsExpanded] = useState(step !== 0 && step !== 1);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [videoSrc, setVideoSrc] = useState<string>(`/videos/step_${step}.mp4`);
   const [fallbackLevel, setFallbackLevel] = useState<number>(0); // 0: step, 1: master, 2: placeholder
   const videoRef = useRef<HTMLVideoElement>(null);
 
+
+  // Load minimization preference on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('mentor-minimized');
+      if (stored === 'false') {
+        setIsExpanded(true);
+      }
+    }
+  }, []);
+
   // Update src path when step changes and reset fallback state
   useEffect(() => {
     setFallbackLevel(0);
     setVideoSrc(`/videos/step_${step}.mp4`);
-    setIsPlaying(true);
-    setIsExpanded(step !== 0 && step !== 1);
+    setIsPlaying(false);
   }, [step]);
 
   // Listen to custom window event to expand the video helper (triggers only once per step)
   useEffect(() => {
     const handleExpand = () => {
       setIsExpanded(true);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('mentor-minimized', 'false');
+      }
       window.removeEventListener('expand-mentor-video', handleExpand);
     };
     window.addEventListener('expand-mentor-video', handleExpand);
@@ -117,7 +130,12 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
                 </span>
               </div>
               <button
-                onClick={() => setIsExpanded(false)}
+                onClick={() => {
+                  setIsExpanded(false);
+                  if (typeof window !== 'undefined') {
+                    localStorage.setItem('mentor-minimized', 'true');
+                  }
+                }}
                 className="p-1 text-white/50 hover:text-white hover:bg-white/5 rounded transition-all cursor-pointer"
                 title="Réduire"
               >
@@ -177,26 +195,41 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
             </div>
           </motion.div>
         ) : (
-          <motion.button
+          <motion.div
             key="collapsed"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.08 }}
-            onClick={() => setIsExpanded(true)}
-            className="group relative flex items-center justify-center p-3 rounded-full bg-zinc-950 border border-white/15 shadow-2xl cursor-pointer"
+            className="relative group w-fit h-fit"
           >
-            {/* Glowing borders */}
-            <div className="absolute inset-0 rounded-full border border-primary-orange/40 blur-[2px] animate-pulse" />
-            <span className="absolute inset-0 rounded-full border border-primary-orange animate-ping opacity-25" />
-
-            <Video className="w-5 h-5 text-white relative z-10" />
-
             {/* Hover tooltip */}
-            <span className="absolute right-14 bg-zinc-900 border border-white/10 text-white text-[10px] font-semibold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-md">
+            <span className="absolute right-0 bottom-14 bg-zinc-900 border border-white/10 text-white text-[10px] font-semibold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-md z-20">
               Voir le Mentor Orange
             </span>
-          </motion.button>
+
+            <div className="w-fit h-fit relative inline-flex rounded-full overflow-hidden p-[1px] shadow-2xl">
+              {/* Animated gradient border */}
+              <span className="absolute inset-0 rounded-full pointer-events-none overflow-hidden">
+                <span className="absolute -inset-full animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg,_#FF7900_0deg,_#FF7900_40deg,_transparent_60deg)]" />
+              </span>
+
+              {/* Button */}
+              <button
+                onClick={() => {
+                  setIsExpanded(true);
+                  if (typeof window !== 'undefined') {
+                    localStorage.setItem('mentor-minimized', 'false');
+                  }
+                }}
+                className="relative z-10 flex items-center gap-2.5 px-4 py-3 rounded-full bg-zinc-950 hover:bg-primary-orange transition-colors duration-300 cursor-pointer text-white text-xs font-semibold tracking-wide select-none border border-transparent"
+              >
+                <Video className="w-4.5 h-4.5 text-white relative z-10" />
+                <span className="text-white text-xs font-semibold tracking-wide relative z-10 pr-0.5 select-none">
+                  Guide Vidéo
+                </span>
+              </button>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

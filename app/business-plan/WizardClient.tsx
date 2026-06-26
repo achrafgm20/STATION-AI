@@ -105,11 +105,6 @@ export default function WizardClient() {
             onNext={handleNext}
             visibleCitiesCount={visibleCitiesCount}
             onIncrementCities={incrementCitiesCount}
-            onInputInteraction={() => {
-              if (typeof window !== 'undefined') {
-                window.dispatchEvent(new CustomEvent('expand-mentor-video'));
-              }
-            }}
           />
         );
       case 2:

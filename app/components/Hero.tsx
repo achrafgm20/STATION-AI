@@ -158,57 +158,56 @@ export default function Hero() {
           onSubmit={handleGetStarted} 
           className="w-full max-w-2xl"
         >
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 md:p-5 backdrop-blur-xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.7)] focus-within:border-white/20 transition-all duration-300">
-            <textarea
-              value={idea}
-              onChange={(e) => setIdea(e.target.value)}
-              className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
-              placeholder="Décrivez votre idée de projet ici..."
-              required
-              onMouseEnter={() => {
-                if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new CustomEvent('expand-mentor-video'));
-                }
-              }}
-              onFocus={() => {
-                if (typeof window !== 'undefined') {
-                  window.dispatchEvent(new CustomEvent('expand-mentor-video'));
-                }
-              }}
-            />
+          <div className="relative group/input p-[1.5px] rounded-2xl overflow-hidden transition-all duration-500 bg-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.7)] focus-within:shadow-[0_0_35px_rgba(255,149,0,0.25)] hover:shadow-[0_0_25px_rgba(255,149,0,0.15)]">
+            {/* Gradient border layer on hover/focus */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-100 focus-within:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            
+            {/* Glow underlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-40 focus-within:opacity-40 transition-opacity duration-500 blur-xl pointer-events-none" />
 
-            {/* Actions Row */}
-            <div className="flex items-center justify-between pt-4 border-t border-white/5">
-              <span className="text-[10px] text-white/40 font-medium">Appuyez pour enregistrer vocalement</span>
-              
-              <div className="flex items-center gap-3">
-                {/* Voice Record Mic Button */}
-                <button
-                  type="button"
-                  onClick={toggleRecording}
-                  className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    recording
-                      ? 'bg-red-500 text-white animate-pulse'
-                      : 'text-white/40 hover:text-white hover:bg-white/5'
-                  }`}
-                  title={recording ? "Arrêter l'enregistrement" : "Enregistrer la voix"}
-                >
-                  {isLoading && !recording ? (
-                    <Loader2 className="w-5 h-5 animate-spin text-white" />
-                  ) : (
-                    <Mic className="w-5 h-5" />
-                  )}
-                </button>
+            {/* Inner Content Card */}
+            <div className="relative bg-[#0d0d0f]/95 rounded-[15px] p-4 md:p-5 backdrop-blur-xl transition-colors duration-300">
+              <textarea
+                value={idea}
+                onChange={(e) => setIdea(e.target.value)}
+                className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
+                placeholder="Décrivez votre idée de projet ici..."
+                required
+              />
 
-                {/* Submit button */}
-                <button
-                  type="submit"
-                  className="p-2.5 rounded-full bg-white text-black hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer"
-                >
-                  <svg className="w-4 h-4 fill-current rotate-90" viewBox="0 0 24 24">
-                    <path d="M12 2L4.5 9.5 6 11l5-5V22h2V6l5 5 1.5-1.5L12 2z"/>
-                  </svg>
-                </button>
+              {/* Actions Row */}
+              <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                <span className="text-[10px] text-white/40 font-medium">Appuyez pour enregistrer vocalement</span>
+                
+                <div className="flex items-center gap-3">
+                  {/* Voice Record Mic Button */}
+                  <button
+                    type="button"
+                    onClick={toggleRecording}
+                    className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      recording
+                        ? 'bg-red-500 text-white animate-pulse'
+                        : 'text-white/40 hover:text-white hover:bg-white/5'
+                    }`}
+                    title={recording ? "Arrêter l'enregistrement" : "Enregistrer la voix"}
+                  >
+                    {isLoading && !recording ? (
+                      <Loader2 className="w-5 h-5 animate-spin text-white" />
+                    ) : (
+                      <Mic className="w-5 h-5" />
+                    )}
+                  </button>
+
+                  {/* Submit button */}
+                  <button
+                    type="submit"
+                    className="p-2.5 rounded-full bg-white text-black hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer"
+                  >
+                    <svg className="w-4 h-4 fill-current rotate-90" viewBox="0 0 24 24">
+                      <path d="M12 2L4.5 9.5 6 11l5-5V22h2V6l5 5 1.5-1.5L12 2z"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
