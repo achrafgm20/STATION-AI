@@ -165,6 +165,11 @@ export default function Hero() {
               className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
               placeholder="Décrivez votre idée de projet ici..."
               required
+              onMouseEnter={() => {
+                if (typeof window !== 'undefined') {
+                  window.dispatchEvent(new CustomEvent('highlight-mentor-video'));
+                }
+              }}
             />
 
             {/* Actions Row */}

@@ -16,6 +16,22 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
   const [fallbackLevel, setFallbackLevel] = useState<number>(0); // 0: step, 1: master, 2: placeholder
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  const [isWiggling, setIsWiggling] = useState(false);
+
+  // Listen to custom highlight event to wiggle the collapsed button
+  useEffect(() => {
+    const handleWiggle = () => {
+      setIsWiggling(true);
+      setTimeout(() => {
+        setIsWiggling(false);
+      }, 1000);
+    };
+    window.addEventListener('highlight-mentor-video', handleWiggle);
+    return () => {
+      window.removeEventListener('highlight-mentor-video', handleWiggle);
+    };
+  }, []);
+
   // Load minimization preference on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -197,25 +213,32 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
           <motion.button
             key="collapsed"
             initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={isWiggling ? {
+              scale: [1, 1.15, 0.95, 1.1, 0.98, 1],
+              rotate: [0, -5, 5, -3, 3, 0],
+            } : { opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
-            whileHover={{ scale: 1.08 }}
+            whileHover={{ scale: 1.05 }}
+            transition={isWiggling ? { duration: 0.8, ease: "easeInOut" } : undefined}
             onClick={() => {
               setIsExpanded(true);
               if (typeof window !== 'undefined') {
                 localStorage.setItem('mentor-minimized', 'false');
               }
             }}
-            className="group relative flex items-center justify-center p-3 rounded-full bg-zinc-950 border border-white/15 shadow-2xl cursor-pointer"
+            className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-zinc-950 border border-white/15 shadow-2xl cursor-pointer"
           >
             {/* Glowing borders */}
             <div className="absolute inset-0 rounded-full border border-primary-orange/40 blur-[2px] animate-pulse" />
-            <span className="absolute inset-0 rounded-full border border-primary-orange animate-ping opacity-25" />
+            <span className="absolute inset-0 rounded-full border border-primary-orange animate-ping opacity-20" />
 
-            <Video className="w-5 h-5 text-white relative z-10" />
+            <Video className="w-4.5 h-4.5 text-white relative z-10" />
+            <span className="text-white text-xs font-semibold tracking-wide relative z-10 pr-0.5 select-none animate-pulse">
+              Guide Vidéo
+            </span>
 
             {/* Hover tooltip */}
-            <span className="absolute right-14 bg-zinc-900 border border-white/10 text-white text-[10px] font-semibold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-md">
+            <span className="absolute right-0 bottom-14 bg-zinc-900 border border-white/10 text-white text-[10px] font-semibold px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-md">
               Voir le Mentor Orange
             </span>
           </motion.button>
