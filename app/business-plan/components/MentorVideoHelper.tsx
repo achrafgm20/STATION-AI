@@ -10,7 +10,7 @@ interface MentorVideoHelperProps {
 
 export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [videoSrc, setVideoSrc] = useState<string>(`/videos/step_${step}.mp4`);
   const [fallbackLevel, setFallbackLevel] = useState<number>(0); // 0: step, 1: master, 2: placeholder
@@ -31,7 +31,7 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
   useEffect(() => {
     setFallbackLevel(0);
     setVideoSrc(`/videos/step_${step}.mp4`);
-    setIsPlaying(true);
+    setIsPlaying(false);
   }, [step]);
 
   // Listen to custom window event to expand the video helper (triggers only once per step)
