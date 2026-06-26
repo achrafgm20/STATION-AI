@@ -9,25 +9,37 @@ interface MentorVideoHelperProps {
 }
 
 export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
-  const [isExpanded, setIsExpanded] = useState(step !== 0 && step !== 1);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [videoSrc, setVideoSrc] = useState<string>(`/videos/step_${step}.mp4`);
   const [fallbackLevel, setFallbackLevel] = useState<number>(0); // 0: step, 1: master, 2: placeholder
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Load minimization preference on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('mentor-minimized');
+      if (stored === 'false') {
+        setIsExpanded(true);
+      }
+    }
+  }, []);
+
   // Update src path when step changes and reset fallback state
   useEffect(() => {
     setFallbackLevel(0);
     setVideoSrc(`/videos/step_${step}.mp4`);
     setIsPlaying(true);
-    setIsExpanded(step !== 0 && step !== 1);
   }, [step]);
 
   // Listen to custom window event to expand the video helper (triggers only once per step)
   useEffect(() => {
     const handleExpand = () => {
       setIsExpanded(true);
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('mentor-minimized', 'false');
+      }
       window.removeEventListener('expand-mentor-video', handleExpand);
     };
     window.addEventListener('expand-mentor-video', handleExpand);
@@ -117,7 +129,12 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
                 </span>
               </div>
               <button
-                onClick={() => setIsExpanded(false)}
+                onClick={() => {
+                  setIsExpanded(false);
+                  if (typeof window !== 'undefined') {
+                    localStorage.setItem('mentor-minimized', 'true');
+                  }
+                }}
                 className="p-1 text-white/50 hover:text-white hover:bg-white/5 rounded transition-all cursor-pointer"
                 title="Réduire"
               >
@@ -183,7 +200,12 @@ export default function MentorVideoHelper({ step }: MentorVideoHelperProps) {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             whileHover={{ scale: 1.08 }}
-            onClick={() => setIsExpanded(true)}
+            onClick={() => {
+              setIsExpanded(true);
+              if (typeof window !== 'undefined') {
+                localStorage.setItem('mentor-minimized', 'false');
+              }
+            }}
             className="group relative flex items-center justify-center p-3 rounded-full bg-zinc-950 border border-white/15 shadow-2xl cursor-pointer"
           >
             {/* Glowing borders */}
