@@ -25,10 +25,7 @@ export default function PrintableReport({ data, previewMode = false }: Printable
 
   const brandingHeader = (
     <div className="absolute top-6 right-6 sm:right-8 flex items-center gap-1.5 text-xs select-none pointer-events-none">
-      <img src="/logo.png" alt="Incubateur Logo" className="h-6 w-auto object-contain" />
-      <span className="font-sans text-[10px] font-semibold text-gray-900">L'Incubateur Express</span>
-      <span className="text-orange-500 font-mono text-[9px] lowercase">x</span>
-      <img src="/Orange_logo.svg" alt="Orange Logo" className="h-4.5 w-auto rounded-[2px]" />
+      <img src="/logo.png" alt="Logo" className="h-10 w-auto object-contain" />
     </div>
   );
 

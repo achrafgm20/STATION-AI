@@ -95,21 +95,17 @@ export default function Hero() {
   };
 
   return (
-    <section id="accueil" className="relative min-h-screen pt-32 pb-20 flex flex-col items-center justify-center overflow-hidden bg-black">
-      {/* Background Video Element */}
+    <section id="accueil" className="relative min-h-screen pt-32 pb-20 flex flex-col justify-center overflow-hidden bg-black">
+      {/* Background Image Element */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-black">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover opacity-50"
-        >
-          <source src="/iWlVr4qV5BuFxjhc6g7QcPK5o.mp4" type="video/mp4" />
-        </video>
+        <img
+          src="/image-2.png"
+          alt="Background"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
 
-        {/* Soft vignette/gradient to ensure high contrast/readability */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_0%,rgba(0,0,0,0.85)_80%)] z-[1]" />
+        {/* Gradient overlay: dark on left for text readability, transparent on right for image visibility */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-[1]" />
         
         {/* Noise texture overlay */}
         <div
@@ -124,152 +120,127 @@ export default function Hero() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="container relative z-10 flex flex-col items-center text-center max-w-4xl px-4"
+        className="container relative z-10 flex flex-col items-start text-left w-full max-w-7xl px-4 mx-auto md:px-8 lg:px-12"
       >
-        {/* Announcement Badge */}
-        <motion.div 
-          variants={itemVariants}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white/80 text-[11px] font-medium tracking-wide mb-8"
-        >
-          <span>✦</span> Announcig Incubation V2.0
-        </motion.div>
+        <div className="max-w-2xl">
+          {/* Announcement Badge */}
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-white/80 text-[11px] font-medium tracking-wide mb-8"
+          >
+            <span>✦</span> Announcig Incubation V2.0
+          </motion.div>
 
-        {/* Headline */}
-        <motion.h1 
-          variants={itemVariants}
-          className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-white mb-6 font-sans leading-[1.08] max-w-3xl"
-        >
-          L&apos;IA qui apporte de la <br className="hidden sm:block" />
-          <span className="font-serif italic font-normal text-white">clarté</span> à vos projets.
-        </motion.h1>
+          {/* Headline */}
+          <motion.h1 
+            variants={itemVariants}
+            className="text-4xl sm:text-6xl md:text-5xl font-semibold tracking-tight text-white mb-6 font-sans leading-[1.08]"
+          >
+            L&apos;IA qui apporte de la <br className="hidden sm:block" />
+            <span className="font-serif text-orange-500 italic font-normal text-white">clarté</span> à vos projets.
+          </motion.h1>
 
-        {/* Subheadline */}
-        <motion.p 
-          variants={itemVariants}
-          className="text-sm sm:text-base md:text-lg text-white/60 max-w-2xl mb-12 leading-relaxed"
-        >
-          Passez d&apos;une idée floue à une stratégie claire et une landing page fonctionnelle en 3 minutes.
-          L&apos;IA génère votre BMC, étudie votre marché et met en ligne votre vision instantanément.
-        </motion.p>
+          {/* Subheadline */}
+          <motion.p 
+            variants={itemVariants}
+            className="text-sm sm:text-base md:text-lg text-white/60 mb-12 leading-relaxed"
+          >
+            Passez d&apos;une idée floue à une stratégie claire et une landing page fonctionnelle en 3 minutes.
+            L&apos;IA génère votre BMC, étudie votre marché et met en ligne votre vision instantanément.
+          </motion.p>
 
-        {/* Input Card Container */}
-        <motion.form 
-          variants={itemVariants}
-          onSubmit={handleGetStarted} 
-          className="w-full max-w-2xl"
-        >
-          <div className="relative group/input p-[1.5px] rounded-2xl overflow-hidden transition-all duration-500 bg-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.7)] focus-within:shadow-[0_0_35px_rgba(255,149,0,0.25)] hover:shadow-[0_0_25px_rgba(255,149,0,0.15)]">
-            {/* Gradient border layer on hover/focus */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-100 focus-within:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            
-            {/* Glow underlay */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-40 focus-within:opacity-40 transition-opacity duration-500 blur-xl pointer-events-none" />
+          {/* Input Card Container */}
+          <motion.form 
+            variants={itemVariants}
+            onSubmit={handleGetStarted} 
+            className="w-full"
+          >
+            <div className="relative group/input p-[1.5px] rounded-2xl overflow-hidden transition-all duration-500 bg-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.7)] focus-within:shadow-[0_0_35px_rgba(255,149,0,0.25)] hover:shadow-[0_0_25px_rgba(255,149,0,0.15)]">
+              {/* Gradient border layer on hover/focus */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-100 focus-within:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              
+              {/* Glow underlay */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#ff3b30] via-[#ff9500] via-[#4cd964] to-[#007aff] opacity-0 group-hover/input:opacity-40 focus-within:opacity-40 transition-opacity duration-500 blur-xl pointer-events-none" />
 
-            {/* Inner Content Card */}
-            <div className="relative bg-[#0d0d0f]/95 rounded-[15px] p-4 md:p-5 backdrop-blur-xl transition-colors duration-300">
-              <textarea
-                value={idea}
-                onChange={(e) => setIdea(e.target.value)}
-                className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
-                placeholder="Décrivez votre idée de projet ici..."
-                required
-              />
+              {/* Inner Content Card */}
+              <div className="relative bg-[#0d0d0f]/95 rounded-[15px] p-4 md:p-5 backdrop-blur-xl transition-colors duration-300">
+                <textarea
+                  value={idea}
+                  onChange={(e) => setIdea(e.target.value)}
+                  className="w-full min-h-24 bg-transparent text-white text-base md:text-lg placeholder-white/20 border-none outline-none resize-none mb-2 focus:ring-0 focus:outline-none"
+                  placeholder="Décrivez votre idée de projet ici..."
+                  required
+                />
 
-              {/* Actions Row */}
-              <div className="flex items-center justify-between pt-4 border-t border-white/5">
-                <span className="text-[10px] text-white/40 font-medium">Appuyez pour enregistrer vocalement</span>
-                
-                <div className="flex items-center gap-3">
-                  {/* Voice Record Mic Button */}
-                  <button
-                    type="button"
-                    onClick={toggleRecording}
-                    className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      recording
-                        ? 'bg-red-500 text-white animate-pulse'
-                        : 'text-white/40 hover:text-white hover:bg-white/5'
-                    }`}
-                    title={recording ? "Arrêter l'enregistrement" : "Enregistrer la voix"}
-                  >
-                    {isLoading && !recording ? (
-                      <Loader2 className="w-5 h-5 animate-spin text-white" />
-                    ) : (
-                      <Mic className="w-5 h-5" />
-                    )}
-                  </button>
+                {/* Actions Row */}
+                <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                  <span className="text-[10px] text-white/40 font-medium">Appuyez pour enregistrer vocalement</span>
+                  
+                  <div className="flex items-center gap-3">
+                    {/* Voice Record Mic Button */}
+                    <button
+                      type="button"
+                      onClick={toggleRecording}
+                      className={`p-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        recording
+                          ? 'bg-red-500 text-white animate-pulse'
+                          : 'text-white/40 hover:text-white hover:bg-white/5'
+                      }`}
+                      title={recording ? "Arrêter l'enregistrement" : "Enregistrer la voix"}
+                    >
+                      {isLoading && !recording ? (
+                        <Loader2 className="w-5 h-5 animate-spin text-white" />
+                      ) : (
+                        <Mic className="w-5 h-5" />
+                      )}
+                    </button>
 
-                  {/* Submit button */}
-                  <button
-                    type="submit"
-                    className="p-2.5 rounded-full bg-white text-black hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer"
-                  >
-                    <svg className="w-4 h-4 fill-current rotate-90" viewBox="0 0 24 24">
-                      <path d="M12 2L4.5 9.5 6 11l5-5V22h2V6l5 5 1.5-1.5L12 2z"/>
-                    </svg>
-                  </button>
+                    {/* Submit button */}
+                    <button
+                      type="submit"
+                      className="p-2.5 rounded-full bg-white text-black hover:bg-white/95 hover:scale-105 transition-all duration-300 shadow-md flex items-center justify-center cursor-pointer"
+                    >
+                      <svg className="w-4 h-4 fill-current rotate-90" viewBox="0 0 24 24">
+                        <path d="M12 2L4.5 9.5 6 11l5-5V22h2V6l5 5 1.5-1.5L12 2z"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </motion.form>
+          </motion.form>
 
-        {/* Suggestion Examples */}
-        <motion.div 
-          variants={itemVariants}
-          className="mt-6 text-left max-w-2xl w-full px-2 flex flex-col sm:flex-row gap-3 items-start sm:items-center"
-        >
-          <span className="text-white/40 text-[10px] font-semibold uppercase tracking-widest whitespace-nowrap ml-1 sm:ml-0">Idées :</span>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setIdea("Un service de livraison d'ingrédients bio locaux issus des coopératives agricoles pour les habitants d'Agadir.")}
-              className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
-            >
-              <span>🌱</span> Livraison bio à Agadir
-            </button>
-            <button
-              type="button"
-              onClick={() => setIdea("Une plateforme SaaS de gestion de réservations et de fidélisation pour les salons de coiffure et spas à Casablanca.")}
-              className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
-            >
-              <span>✂️</span> Logiciel SaaS salons
-            </button>
-            <button
-              type="button"
-              onClick={() => setIdea("Un espace de coworking éco-responsable avec café culturel et ateliers d'entrepreneuriat au centre de Marrakech.")}
-              className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
-            >
-              <span>💻</span> Coworking Marrakech
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Trusted by section */}
-        {/* <motion.div 
-          variants={itemVariants}
-          className="mt-24 w-full flex flex-col items-center gap-5"
-        >
-          <span className="text-[10px] uppercase tracking-widest text-white/30 font-medium">
-            Propulsé par les technologies de pointe
-          </span>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-14 opacity-30 grayscale contrast-200">
-            <div className="flex items-center gap-1.5 text-white font-semibold text-xs tracking-wider uppercase font-mono">
-              Whisper API
+          {/* Suggestion Examples */}
+          <motion.div 
+            variants={itemVariants}
+            className="mt-6 text-left w-full flex flex-col sm:flex-row gap-3 items-start sm:items-center"
+          >
+            <span className="text-white/40 text-[10px] font-semibold uppercase tracking-widest whitespace-nowrap">Idées :</span>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setIdea("Un service de livraison d'ingrédients bio locaux issus des coopératives agricoles pour les habitants d'Agadir.")}
+                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
+              >
+                <span>🌱</span> Livraison bio à Agadir
+              </button>
+              <button
+                type="button"
+                onClick={() => setIdea("Une plateforme SaaS de gestion de réservations et de fidélisation pour les salons de coiffure et spas à Casablanca.")}
+                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
+              >
+                <span>✂️</span> Logiciel SaaS salons
+              </button>
+              <button
+                type="button"
+                onClick={() => setIdea("Un espace de coworking éco-responsable avec café culturel et ateliers d'entrepreneuriat au centre de Marrakech.")}
+                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] text-white/70 hover:bg-white/10 hover:border-white/30 hover:text-white transition-all duration-300 cursor-pointer text-left flex items-center gap-1.5"
+              >
+                <span>💻</span> Coworking Marrakech
+              </button>
             </div>
-            <div className="flex items-center gap-1.5 text-white font-semibold text-xs tracking-wider uppercase font-mono">
-              Llama 3.3
-            </div>
-            <div className="flex items-center gap-1.5 text-white font-bold text-xs tracking-wider uppercase">
-              Next.js
-            </div>
-            <div className="flex items-center gap-1.5 text-white font-bold text-xs tracking-wider uppercase">
-              Tailwind CSS
-            </div>
-            <div className="flex items-center gap-1.5 text-white font-extrabold text-xs tracking-wider uppercase italic">
-              Groq Cloud
-            </div>
-          </div>
-        </motion.div> */}
+          </motion.div>
+        </div>
       </motion.div>
       <MentorVideoHelper step={0} />
     </section>

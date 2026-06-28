@@ -139,26 +139,57 @@ export default function FeaturesShowcase() {
   };
 
   return (
-    <section id="Fonctionnalités" className="relative bg-black border-t border-white/5 py-16 lg:py-24">
-      <div className="max-w-6xl mx-auto px-4 flex flex-col gap-24 lg:gap-32">
-        {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto mb-8 sm:mb-12"
-        >
-          <span className="text-xs font-semibold uppercase tracking-widest text-white bg-white/10 border border-white/10 px-4 py-1.5 rounded-full inline-block mb-4 font-sans">
-            Fonctionnalités Clés
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-6 leading-[1.1] font-sans">
-            Propulsez votre vision avec la puissance de l&apos;IA
-          </h2>
-          <p className="text-sm sm:text-base text-white/60 max-w-2xl mx-auto leading-relaxed font-sans">
-            De la transcription brute à la planification stratégique et au déploiement en direct, explorez nos outils conçus pour accélérer votre lancement.
-          </p>
-        </motion.div>
+    <>
+      {/* HEADER SECTION (WHITE BG) */}
+      <section id="Fonctionnalités" className="bg-white py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <span className="text-xs font-semibold uppercase tracking-widest text-black/60 bg-black/5 border border-black/10 px-4 py-1.5 rounded-full inline-block mb-4 font-sans">
+              Fonctionnalités Clés
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-black mb-6 leading-[1.1] font-sans">
+              Propulsez votre vision avec la puissance de l&apos;IA
+            </h2>
+            <p className="text-sm sm:text-base text-black/60 max-w-2xl mx-auto leading-relaxed font-sans">
+              De la transcription brute à la planification stratégique et au déploiement en direct, explorez nos outils conçus pour accélérer votre lancement.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FEATURES SHOWCASE (VIDEO BG) */}
+      <section className="relative bg-black border-t border-white/5 py-16 lg:py-24 overflow-hidden">
+        {/* Background Video Element */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-black">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-40"
+          >
+            <source src="/iWlVr4qV5BuFxjhc6g7QcPK5o.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Soft vignette/gradient */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.95)_100%)] z-[1]" />
+          
+          {/* Noise texture overlay */}
+          <div
+            className="absolute inset-0 opacity-[0.02] mix-blend-soft-light z-[2]"
+            style={{
+              backgroundImage: "url('https://grainy-gradients.vercel.app/noise.svg')",
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 flex flex-col gap-24 lg:gap-32">
 
         {FEATURES.map((feat, index) => {
           const isEven = index % 2 === 0;
@@ -225,6 +256,7 @@ export default function FeaturesShowcase() {
           );
         })}
       </div>
-    </section>
+      </section>
+    </>
   );
 }

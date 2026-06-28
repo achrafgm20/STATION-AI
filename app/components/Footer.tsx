@@ -32,14 +32,36 @@ export default function Footer() {
           {/* Logo Column */}
           <div className="md:col-span-2 flex flex-col gap-4 text-left">
             <Link href="/" onClick={scrollToTop} className="flex items-center gap-2.5 text-base font-bold text-white no-underline whitespace-nowrap">
-              <img src="/logo.png" alt="Incubateur Logo" className="h-7 w-auto object-contain" />
-              <span className="font-sans text-sm tracking-normal text-white">L'Incubateur Express</span>
-              <span className="text-primary-orange font-mono text-xs lowercase">x</span>
-              <img src="/Orange_logo.svg" alt="Orange Logo" className="h-4.5 w-auto rounded-[3px] ml-0.5" />
+              <img src="/Orange_logo.svg" alt="Orange Logo" className="h-8 w-auto rounded-[3px]" />
+              <span className="font-sans text-sm tracking-normal text-white">Orange Digital Center</span>
             </Link>
             <p className="text-xs text-white/40 max-w-sm leading-relaxed">
               Le Studio Entrepreneur augmenté par l'intelligence artificielle. Créez des stratégies claires et lancez des sites vitrines instantanément.
             </p>
+            <div className="flex items-center gap-3 mt-2">
+              <a
+                href="https://web.facebook.com/OrangeDigitalCenter/?_rdc=1&_rdr#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/45 hover:text-white transition-colors"
+                aria-label="Facebook"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-5 h-5"
+                >
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Navigation links */}

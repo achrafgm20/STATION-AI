@@ -20,10 +20,7 @@ export default function Header() {
           className="flex items-center"
         >
           <Link href="/" className="flex items-center gap-2.5 text-base sm:text-lg font-bold text-white no-underline hover:opacity-90 transition-opacity whitespace-nowrap">
-            <img src="/logo.png" alt="Incubateur Logo" className="h-7 w-auto object-contain" />
-            <span className="font-sans text-sm sm:text-base tracking-normal text-white">L'Incubateur Express</span>
-            <span className="text-primary-orange font-mono text-xs sm:text-sm lowercase">x</span>
-            <img src="/Orange_logo.svg" alt="Orange Logo" className="h-5 w-auto rounded-[3px] ml-0.5" />
+            <img src="/logo.png" alt="Logo" className="h-11 w-auto object-contain" />
           </Link>
         </motion.div>
 
