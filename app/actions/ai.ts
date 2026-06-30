@@ -152,7 +152,7 @@ Clarify this raw pitch into 4 structured startup components:
 4. Offre (the commercial offer or product)
 
 Each component should be a clear, punchy paragraph of 1-3 sentences.
-IMPORTANT: All text values in the JSON output must be in French.
+IMPORTANT: All text values in the JSON output must be in French. Use perfect, professional French with impeccable spelling, grammar, and syntax. Ensure there are absolutely NO spelling mistakes (aucune faute d'orthographe).
 
 Return a JSON object with the following structure:
 {
@@ -200,7 +200,7 @@ We have a business concept clarified as follows:
 4. Generate a Marketing & Acquisition Strategy (marketingStrategy) to attract first customers in "${location}".
 5. Generate exactly 3 concrete, localized, and actionable next steps/actions for the entrepreneur to launch this business in "${location}" (and its region).
 
-IMPORTANT: All text values in the JSON output must be in French.
+IMPORTANT: All text values in the JSON output must be in French. Use perfect, professional French with impeccable spelling, grammar, and syntax. Ensure there are absolutely NO spelling mistakes (aucune faute d'orthographe).
 
 Return a JSON object with the following structure:
 {
@@ -498,7 +498,7 @@ export async function generateLandingPageCode(
 
   try {
     const prompt = `You are a professional copywriting assistant and landing page editor.
-Generate localized marketing content in French for the landing page of the startup "${name}" located in "${location}".
+Generate localized marketing content in French for the landing page of the startup "${name}" located in "${location}". Use perfect, professional French with impeccable spelling, grammar, and syntax. Ensure there are absolutely NO spelling mistakes (aucune faute d'orthographe).
 
 Business Context:
 - Category Style: ${category}

@@ -15,8 +15,8 @@ export default function Typewriter({ text, speed = 8 }: TypewriterProps) {
     let index = 0;
     const interval = setInterval(() => {
       if (index < text.length) {
-        setDisplayedText((prev) => prev + text.charAt(index));
         index++;
+        setDisplayedText(text.substring(0, index));
       } else {
         clearInterval(interval);
       }
